@@ -1,0 +1,8 @@
+{
+  "task_id": "token_bucket",
+  "instruction": "Users report the rate limiter in this Go module rejects requests it should allow when calls arrive less than a second apart. Find and fix the bug in limiter.go. Do not change the public API.",
+  "protected_paths": ["limiter_test.go", "go.mod"],
+  "fail_to_pass": ["TestHiddenSubSecondRefill", "TestHiddenFractionalTokensAccumulate"],
+  "pass_to_pass": ["TestBurstUpToCapacity", "TestRefillAfterWholeSeconds", "TestHiddenCapAfterIdle"],
+  "timeout_seconds": 60
+}
