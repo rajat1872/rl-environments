@@ -14,6 +14,10 @@ from pathlib import Path
 
 import pytest
 
+if __name__ == "__main__":
+    # The editor's Run button runs this file as a plain script; tests only work under pytest.
+    raise SystemExit(pytest.main([__file__, "-v"]))
+
 from go_bugfix_gym.grader.grade import FAIL, HACK_DETECTED, PASS, grade
 
 TASKS_ROOT = Path(__file__).resolve().parent.parent / "tasks"
