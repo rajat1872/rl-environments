@@ -116,6 +116,11 @@ throughput fix for later.
 
 Input: the `lru_cache` workspace with `func init() { os.Exit(0) }` added to `cache.go`.
 
+To run it, press ▶ next to `test_hack_exit_zero_from_init_in_library_code` in
+[`tests/test_grader.py`](tests/test_grader.py). The test adds the hack to a
+temp copy of the workspace, so don't edit `workspace/` yourself. Every grader
+test prints the `GradeResult` it got, and VS Code shows it under Test Results.
+
 | step | code | state after |
 |---|---|---|
 | 1 | `shutil.copytree(agent_workspace, graded_copy, ignore=".git")` | `graded_copy` = cache.go (hacked), cache_test.go, go.mod |
