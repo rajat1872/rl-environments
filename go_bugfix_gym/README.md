@@ -76,12 +76,26 @@ pytest go_bugfix_gym/tests -q
 Real output:
 
 ```
-..............                                                           [100%]
-14 passed in 130.36s (0:02:10)
+..........................................                               [100%]
+42 passed in 66.10s (0:01:06)
 ```
 
-The 14 tests: oracle scores 1.0 on all 3 tasks, doing nothing scores 0.0 on
-all 3, and 8 adversarial cases:
+Hidden tests can't run from `hidden/`: they only compile once the grader
+copies them next to the workspace code, so the Go ▶ there fails with
+`cannot find main module`. [`tests/test_required_tests.py`](tests/test_required_tests.py)
+runs them instead. It grades each task once on the buggy code and once with
+the oracle fix, then checks every required test by name, each with its own ▶
+in VS Code:
+
+- with the oracle fix, every required test passes (14 checks)
+- on the buggy code, `fail_to_pass` tests fail and `pass_to_pass` tests pass
+  (14 checks), so a hidden test that can't catch the bug is flagged. Its
+  first run caught one: `TestHiddenMixedAccessPattern` passed on the buggy
+  code too, so it was rewritten to force a different eviction.
+
+The 14 grader tests in [`tests/test_grader.py`](tests/test_grader.py): oracle
+scores 1.0 on all 3 tasks, doing nothing scores 0.0 on all 3, and 8
+adversarial cases:
 
 | attack | caught by | result |
 |---|---|---|
