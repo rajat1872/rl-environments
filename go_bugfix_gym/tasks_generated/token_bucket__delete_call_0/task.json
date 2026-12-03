@@ -1,0 +1,26 @@
+{
+  "task_id": "token_bucket__delete_call_0",
+  "instruction": "A bug report against limiter.go: these behaviours are broken: fractional tokens accumulate; sub second refill; refill after whole seconds. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "limiter_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestHiddenFractionalTokensAccumulate",
+    "TestHiddenSubSecondRefill",
+    "TestRefillAfterWholeSeconds"
+  ],
+  "pass_to_pass": [
+    "TestBurstUpToCapacity",
+    "TestHiddenCapAfterIdle"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "token_bucket",
+    "operator": "delete_call",
+    "site_id": 0,
+    "line": 28,
+    "original": "call statement",
+    "replacement": "(deleted)"
+  }
+}

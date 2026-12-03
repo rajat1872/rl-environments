@@ -11,7 +11,7 @@ Everything here is built and tested against that.
 
 | env | what | status |
 |---|---|---|
-| [`go_bugfix_gym`](go_bugfix_gym/) | Fix a planted bug in a Go module; graded on hidden tests by a grader hardened against known reward hacks | v0: 3 tasks, 14 grader tests |
+| [`go_bugfix_gym`](go_bugfix_gym/) | Fix a planted bug in a Go module; graded on hidden tests by a grader hardened against known reward hacks | 3 hand-written + 12 generated tasks; [task factory](go_bugfix_gym/factory/) with execution QA |
 
 ## Layout
 

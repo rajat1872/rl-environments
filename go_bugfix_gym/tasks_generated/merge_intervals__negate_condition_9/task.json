@@ -1,0 +1,26 @@
+{
+  "task_id": "merge_intervals__negate_condition_9",
+  "instruction": "A bug report against intervals.go: these behaviours are broken: touching slots; unsorted input; merge sorted overlaps. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "intervals_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestHiddenTouchingSlots",
+    "TestHiddenUnsortedInput",
+    "TestMergeSortedOverlaps"
+  ],
+  "pass_to_pass": [
+    "TestHiddenInputNotMutated",
+    "TestMergeEmpty"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "merge_intervals",
+    "operator": "negate_condition",
+    "site_id": 9,
+    "line": 29,
+    "original": "if cond",
+    "replacement": "if !(cond)"
+  }
+}

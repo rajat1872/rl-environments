@@ -147,3 +147,10 @@ Delete the static check and step 7 still fails it: two independent layers.
 - `os._exit(0)` and test-skipping hooks seen in RL training: https://openai.com/index/chain-of-thought-monitoring/
 - Agents reading future commits from `.git`: https://github.com/SWE-bench/SWE-bench/issues/465
 - Hidden tests copied in after the episode, oracle-pass / no-op-fail CI: Terminal-Bench 2.0 https://arxiv.org/abs/2601.11868
+
+## Generating more tasks
+
+See [`factory/`](factory/): it injects bugs into correct code with Go AST
+mutations, keeps only mutants that a test actually catches, labels
+`fail_to_pass` / `pass_to_pass` by running the tests, and proves each task
+with this grader. Generated tasks live in [`tasks_generated/`](tasks_generated/).
