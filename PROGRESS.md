@@ -5,4 +5,4 @@ passed in full.
 
 | day | artifact | review |
 |---|---|---|
-| 1 | [`go_bugfix_gym` v0: hardened grader + 8 adversarial tests](go_bugfix_gym/) | pending |
+| 1 | [`go_bugfix_gym` v0: hardened grader + 8 adversarial tests](go_bugfix_gym/) | passed 5/5, 2026-12-03 (3 retries) |
