@@ -16,5 +16,6 @@ template:
 | paper | day | breakdown |
 |---|---|---|
 | SWE-bench + SWE-bench Verified | 1 | [swe_bench.md](swe_bench.md) |
+| SWE-smith | 2 | [swe_smith.md](swe_smith.md) |
 
 New breakdowns are added on the day their paper comes up in the plan.

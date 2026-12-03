@@ -1,0 +1,25 @@
+{
+  "task_id": "lru_cache__delete_call_7",
+  "instruction": "A bug report against cache.go: these behaviours are broken: evicts when full. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "cache_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestEvictsWhenFull"
+  ],
+  "pass_to_pass": [
+    "TestHiddenGetRefreshesRecency",
+    "TestHiddenMixedAccessPattern",
+    "TestPutThenGet"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "lru_cache",
+    "operator": "delete_call",
+    "site_id": 7,
+    "line": 53,
+    "original": "call statement",
+    "replacement": "(deleted)"
+  }
+}

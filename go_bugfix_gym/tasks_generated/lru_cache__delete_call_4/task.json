@@ -1,0 +1,25 @@
+{
+  "task_id": "lru_cache__delete_call_4",
+  "instruction": "A bug report against cache.go: these behaviours are broken: mixed access pattern. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "cache_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestHiddenMixedAccessPattern"
+  ],
+  "pass_to_pass": [
+    "TestEvictsWhenFull",
+    "TestHiddenGetRefreshesRecency",
+    "TestPutThenGet"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "lru_cache",
+    "operator": "delete_call",
+    "site_id": 4,
+    "line": 46,
+    "original": "call statement",
+    "replacement": "(deleted)"
+  }
+}

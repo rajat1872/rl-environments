@@ -1,0 +1,26 @@
+{
+  "task_id": "merge_intervals__off_by_one_3",
+  "instruction": "A bug report against intervals.go: these behaviours are broken: merge empty. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "intervals_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestMergeEmpty"
+  ],
+  "pass_to_pass": [
+    "TestHiddenInputNotMutated",
+    "TestHiddenTouchingSlots",
+    "TestHiddenUnsortedInput",
+    "TestMergeSortedOverlaps"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "merge_intervals",
+    "operator": "off_by_one",
+    "site_id": 3,
+    "line": 15,
+    "original": "0",
+    "replacement": "1"
+  }
+}

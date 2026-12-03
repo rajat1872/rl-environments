@@ -1,0 +1,26 @@
+{
+  "task_id": "token_bucket__negate_condition_5",
+  "instruction": "A bug report against limiter.go: these behaviours are broken: burst up to capacity; cap after idle; fractional tokens accumulate. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "limiter_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestBurstUpToCapacity",
+    "TestHiddenCapAfterIdle",
+    "TestHiddenFractionalTokensAccumulate"
+  ],
+  "pass_to_pass": [
+    "TestHiddenSubSecondRefill",
+    "TestRefillAfterWholeSeconds"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "token_bucket",
+    "operator": "negate_condition",
+    "site_id": 5,
+    "line": 41,
+    "original": "if cond",
+    "replacement": "if !(cond)"
+  }
+}
