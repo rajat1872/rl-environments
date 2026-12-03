@@ -85,6 +85,8 @@ own API key.
 - Key stays in an env var on the local machine, never in the repo.
 
 Notes:
+- Every paper day ships a breakdown in [`papers/`](papers/) (TL;DR, method,
+  results, what went wrong later, where it shows up in this repo, self-check).
 - Reward/verifier bugs in these repos usually get a PR within hours of being filed, often by
   the filer. So upstream days prefer maintainer-filed issues, re-check that nothing is linked
   on the day, and fall back to filing and fixing a bug found here. Merge track records:

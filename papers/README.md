@@ -1,0 +1,20 @@
+# Papers
+
+One breakdown per landmark paper in the [30-day plan](../PLAN.md), written so
+you can learn it without reading the PDF first. Every breakdown uses the same
+template:
+
+1. **TL;DR**: three lines
+2. **The problem it solves**
+3. **How it works**: the method, with a diagram where it helps
+4. **Results that matter**: the few numbers worth remembering
+5. **What went wrong later**: follow-ups, critiques, failures
+6. **The lesson in one line**
+7. **Where this shows up in our code**: links into this repo
+8. **Check yourself**: questions to answer from memory
+
+| paper | day | breakdown |
+|---|---|---|
+| SWE-bench + SWE-bench Verified | 1 | [swe_bench.md](swe_bench.md) |
+
+New breakdowns are added on the day their paper comes up in the plan.
