@@ -11,6 +11,7 @@ type Slot struct {
 
 // Merge combines every group of overlapping or touching slots into one
 // slot and returns the result sorted by Start. The input may be in any order.
+// Merge does not modify slots.
 func Merge(slots []Slot) []Slot {
 	if len(slots) == 0 {
 		return nil

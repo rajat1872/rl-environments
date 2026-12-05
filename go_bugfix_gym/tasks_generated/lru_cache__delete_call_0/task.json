@@ -1,16 +1,16 @@
 {
   "task_id": "lru_cache__delete_call_0",
-  "instruction": "A bug report against cache.go: these behaviours are broken: get refreshes recency. Find and fix the bug. Do not change the public API.",
+  "instruction": "A bug report against cache.go: these behaviours are broken: get refreshes recency; mixed access pattern. Find and fix the bug. Do not change the public API.",
   "protected_paths": [
     "cache_test.go",
     "go.mod"
   ],
   "fail_to_pass": [
-    "TestHiddenGetRefreshesRecency"
+    "TestHiddenGetRefreshesRecency",
+    "TestHiddenMixedAccessPattern"
   ],
   "pass_to_pass": [
     "TestEvictsWhenFull",
-    "TestHiddenMixedAccessPattern",
     "TestPutThenGet"
   ],
   "timeout_seconds": 60,

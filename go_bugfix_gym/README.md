@@ -76,8 +76,7 @@ pytest go_bugfix_gym/tests -q
 Real output:
 
 ```
-..........................................                               [100%]
-42 passed in 66.10s (0:01:06)
+63 passed in 86.84s (0:01:26)
 ```
 
 Hidden tests can't run from `hidden/`: they only compile once the grader
