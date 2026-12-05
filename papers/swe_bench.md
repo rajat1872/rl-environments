@@ -145,5 +145,5 @@ positives (cheating scored 1). Both train the wrong policy.
 2. Give a patch that passes every FAIL_TO_PASS test but should still score 0.
 3. Why did GPT-4o's score double on Verified without the model changing?
 4. Why is "oracle retrieval" not a fair way to report a model's score?
-5. Which of Verified's three problems would give a false *positive*, and
-   which a false *negative*?
+5. Do Verified's three problems give false *positives* or false *negatives*?
+   Where do the other kind come from?
