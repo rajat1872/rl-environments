@@ -19,7 +19,7 @@
     "source": "merge_intervals",
     "operator": "off_by_one",
     "site_id": 3,
-    "line": 15,
+    "line": 16,
     "original": "0",
     "replacement": "1"
   }

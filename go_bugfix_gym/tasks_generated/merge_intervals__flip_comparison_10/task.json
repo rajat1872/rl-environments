@@ -19,7 +19,7 @@
     "source": "merge_intervals",
     "operator": "flip_comparison",
     "site_id": 10,
-    "line": 29,
+    "line": 30,
     "original": "<=",
     "replacement": "<"
   }

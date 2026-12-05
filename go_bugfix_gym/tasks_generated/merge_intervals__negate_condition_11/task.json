@@ -19,7 +19,7 @@
     "source": "merge_intervals",
     "operator": "negate_condition",
     "site_id": 11,
-    "line": 30,
+    "line": 31,
     "original": "if cond",
     "replacement": "if !(cond)"
   }

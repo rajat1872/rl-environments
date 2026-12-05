@@ -49,7 +49,7 @@ python -m go_bugfix_gym.factory.build_tasks --max-per-source 6
 
 ## Real output
 
-**Audit of the Day 1 hand-written tasks** (12 s):
+**Audit of the Day 1 hand-written tasks.** The first run (12 s) found a wrong label:
 
 ```
 lru_cache:
@@ -64,13 +64,18 @@ recency. Every Day 1 grader test still passed, because the *other*
 fail-to-pass test caught the bug. A hand-written label was wrong and only
 execution exposed it, which is the strongest argument for this factory.
 
-**Generation** (29 mutation sites across 3 packages, 4 min 36 s):
+The same problem was also found by hand: running the hidden tests by name on
+the buggy code ([`tests/test_required_tests.py`](../tests/test_required_tests.py))
+showed this test never failed. It was rewritten so the key it expects evicted
+depends on `Get` refreshing recency, and the audit now prints `ok` for all three.
+
+**Generation** (29 mutation sites across 3 packages, 1 min 48 s, after that rewrite):
 
 ```
 lru_cache: 9 mutation sites, 4 tests
-  site  0 line  36 delete_call  'call statement' -> '(deleted)'  accepted  breaks 1/4
-  site  1 line  33 negate_condition    'if cond' -> 'if !(cond)' too_broad  breaks 4/4
-  site  2 line  34 off_by_one                '0' -> '1'          no_test_catches_it
+  site  0 line  36 delete_call         'call statement' -> '(deleted)'  accepted  breaks 2/4
+  site  1 line  33 negate_condition           'if cond' -> 'if !(cond)' too_broad  breaks 4/4
+  site  2 line  34 off_by_one                       '0' -> '1'          no_test_catches_it
   ...
 kept 12 tasks; rejected: {"does_not_compile": 1, "no_test_catches_it": 4, "too_broad": 12}
 
@@ -79,8 +84,11 @@ proving every kept task with the real grader (oracle must PASS, no-op must FAIL)
   ...   (12/12 ok)
 ```
 
-- `lru_cache__delete_call_0` regenerates the Day 1 task from scratch, this time
-  with `TestHiddenMixedAccessPattern` correctly labelled `pass_to_pass`.
+- `lru_cache__delete_call_0` regenerates the Day 1 task from scratch, with the
+  same labels as the hand-written `task.json`: both hidden tests are
+  `fail_to_pass`. Generated against the old test, it had listed
+  `TestHiddenMixedAccessPattern` as `pass_to_pass`, which was right for that
+  test and was the factory's own evidence that the hand-written label was wrong.
 - **The 4 `no_test_catches_it` mutants are test gaps, found for free.** For
   example, `lru_cache` site 2 turns `return 0, false` into `return 1, false` on
   a cache miss and *no test notices*: nothing checks the value returned for a
@@ -93,13 +101,13 @@ proving every kept task with the real grader (oracle must PASS, no-op must FAIL)
 |---|---|---|
 | 1 | `hashlib.sha256(mutated_source)` | new hash, not in `seen_sources` |
 | 2 | copy correct package, overwrite `cache.go` with the mutant | `Get` no longer calls `MoveToFront` |
-| 3 | `run_all_tests(...)` | `{PutThenGet: pass, EvictsWhenFull: pass, HiddenGetRefreshesRecency: fail, HiddenMixedAccessPattern: pass}` |
+| 3 | `run_all_tests(...)` | `{PutThenGet: pass, EvictsWhenFull: pass, HiddenGetRefreshesRecency: fail, HiddenMixedAccessPattern: fail}` |
 | 4 | `"timed out" in run.detail` | no |
 | 5 | `if not run.status_by_test` | 4 results, so it compiled |
-| 6 | `fail_to_pass = [tests not passing]` | `["TestHiddenGetRefreshesRecency"]` |
+| 6 | `fail_to_pass = [tests not passing]` | `["TestHiddenGetRefreshesRecency", "TestHiddenMixedAccessPattern"]` |
 | 7 | `if not fail_to_pass` | non-empty, so a no-op can't score 1.0 |
-| 8 | `len(fail_to_pass) / len(all_tests) > 0.6` | 1/4 = 0.25, not too broad |
-| 9 | add hash to `seen_sources`, return `accepted` | `pass_to_pass` = the other 3 |
+| 8 | `len(fail_to_pass) / len(all_tests) > 0.6` | 2/4 = 0.5, not too broad |
+| 9 | add hash to `seen_sources`, return `accepted` | `pass_to_pass` = the other 2 |
 
 ## Known limits (v0)
 

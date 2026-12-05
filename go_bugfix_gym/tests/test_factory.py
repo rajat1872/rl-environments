@@ -8,6 +8,10 @@ from pathlib import Path
 
 import pytest
 
+if __name__ == "__main__":
+    # The editor's Run button runs this file as a plain script; tests only work under pytest.
+    raise SystemExit(pytest.main([__file__, "-v"]))
+
 from go_bugfix_gym.factory.build_tasks import GENERATED_TASKS, build_mutate_tool, humanize
 
 SAMPLE_SOURCE = """package sample

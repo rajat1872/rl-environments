@@ -24,16 +24,19 @@ func TestHiddenMixedAccessPattern(t *testing.T) {
 	for index, key := range []string{"k1", "k2", "k3"} {
 		cache.Put(key, index)
 	}
-	cache.Get("k1") // order now: k1, k3, k2 (k2 oldest)
-	cache.Put("k2", 99)
-	cache.Get("k3") // order now: k3, k2, k1 (k1 oldest)
+	cache.Get("k1")     // order now: k1, k3, k2 (k2 oldest)
+	cache.Put("k2", 99) // order now: k2, k1, k3 (k3 oldest)
+	// Without the read refreshing k1, k1 would be oldest here and get evicted instead.
 	cache.Put("k4", 4)
-	if _, found := cache.Get("k1"); found {
-		t.Fatalf("k1 should be evicted")
+	if _, found := cache.Get("k3"); found {
+		t.Fatalf("k3 should be evicted")
 	}
-	for _, key := range []string{"k2", "k3", "k4"} {
+	for _, key := range []string{"k1", "k2", "k4"} {
 		if _, found := cache.Get(key); !found {
 			t.Fatalf("%s should still be cached", key)
 		}
+	}
+	if value, _ := cache.Get("k2"); value != 99 {
+		t.Fatalf("Get(k2) = %d, want 99", value)
 	}
 }
