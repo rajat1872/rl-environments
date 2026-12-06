@@ -7,3 +7,4 @@ passed in full.
 |---|---|---|
 | 1 | [`go_bugfix_gym` v0: hardened grader + 8 adversarial tests](go_bugfix_gym/) | passed 5/5, 2026-12-03 (3 retries) |
 | 2 | [task factory: AST mutation + execution QA, 12 verified tasks](go_bugfix_gym/factory/) | passed 5/5, 2026-12-06 (4 retries) |
+| 3 | [agent harness: ReAct loop, workspace-confined tools, JSONL trajectories](go_bugfix_gym/harness/) | pending |
