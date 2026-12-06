@@ -54,14 +54,20 @@ breaks.** Working code plus a good test suite is a bug factory.
 
 ## Results that matter
 
-| strategy | kept (yield) | cost per candidate | training value (ablation) |
+| strategy | kept (yield) | cost per candidate | training value (ablation, % of SWE-bench Verified solved) |
 |---|---|---|---|
-| Combine | 96.9% | $0.00 | n/a |
-| LM Modify | 56.0% | $0.38 | weakest (5.7%) |
-| Procedural (AST) | 40.2% | $0.00 | as good as LM Rewrite (8.6%) |
-| LM Rewrite | 35.0% | $3.93 | 8.8% |
-| PR Mirror | 33.8% | $5.53 | best (9.2%) |
+| Combine | 96.9% | 0¢ | not tested |
+| LM Modify | 56.0% | 0.38¢ | 5.7 ±1.5, weakest |
+| Procedural (AST) | 40.2% | 0¢ | 8.6 ±1.8 |
+| LM Rewrite | 35.0% | 3.93¢ | 8.8 ±1.7 |
+| PR Mirror | 33.8% | 5.53¢ | 9.2 ±1.7, highest |
 
+- **Yield** = % of candidate bugs that break at least one test. **Cost** is
+  the LM spend per *candidate*, in cents (paper Table 1).
+- **Ablation** (Table 4): Claude 3.7 Sonnet solves 1,000 tasks of each kind,
+  Qwen 2.5 Coder 7B is fine-tuned on the solved runs, then tested on SWE-bench
+  Verified. Only the bug strategy changes. PR Mirror, LM Rewrite and
+  Procedural are within each other's error bars: effectively a tie.
 - Overall, half of all candidate bugs survived validation, at about 2.3¢ each.
 - **Storage:** one image per repo (~295 GB) instead of one per task. The paper
   estimates a SWE-bench-style build of the same size at 50–150 TB.
@@ -71,7 +77,7 @@ breaks.** Working code plus a good test suite is a bug factory.
   (rejection sampling), at most 3 per task.
 
 Ablation findings worth remembering:
-- **Free procedural AST bugs train about as well as $3.93 LM rewrites.** Cheap
+- **Free procedural AST bugs train about as well as 3.93¢ LM rewrites.** Cheap
   wins.
 - **Issue text matters.** LM-written issues work as well as real ones. Fixed
   templates do worse (6.4% vs 7.7%). Showing the failing test directly also
@@ -110,7 +116,7 @@ execution (does a test actually fail?) is what makes them trustworthy.
 
 1. Why is "at least one previously passing test now fails" the minimum bar
    for keeping a bug?
-2. Procedural bugs are free and train as well as $3.93 LM rewrites. Why might
+2. Procedural bugs are free and train as well as 3.93¢ LM rewrites. Why might
    they still be a worse *distribution* than real bugs?
 3. Why did showing the agent the failing test make training *worse*?
 4. What does one Docker image per repo buy you, and what does it cost in
