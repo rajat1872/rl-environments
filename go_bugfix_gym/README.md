@@ -172,3 +172,12 @@ See [`factory/`](factory/): it injects bugs into correct code with Go AST
 mutations, keeps only mutants that a test actually catches, labels
 `fail_to_pass` / `pass_to_pass` by running the tests, and proves each task
 with this grader. Generated tasks live in [`tasks_generated/`](tasks_generated/).
+
+## Running an agent on a task
+
+See [`harness/`](harness/): a ReAct loop (thought, one tool call, observation)
+with `list_files` / `read_file` / `write_file` / `run_visible_tests` / `submit`,
+reward only at submit, a step budget, and one JSONL trajectory per episode.
+Scripted policies prove the plumbing on all 15 tasks. Its README also documents
+a known hole: agent-written test code can read the hidden tests until the Day 4
+sandbox lands.
