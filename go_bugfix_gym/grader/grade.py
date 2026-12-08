@@ -110,6 +110,16 @@ class GoTestRun:
 
 
 def run_go_tests(module_dir: Path, scratch_root: Path, timeout_seconds: int) -> GoTestRun:
+    # "local" runs go test as this user on this machine: fine for development, NOT for
+    # training (agent code can read anything we can). "docker" is the Day 4 sandbox.
+    sandbox = os.environ.get("GO_BUGFIX_SANDBOX", "local")
+    if sandbox == "docker":
+        from .sandbox import run_go_tests_in_container
+        return run_go_tests_in_container(module_dir, scratch_root / "gocache", timeout_seconds)
+    if sandbox != "local":
+        # Fail closed: a typo must never fall back to the unsandboxed runner.
+        return GoTestRun({}, "", infra_error=f"unknown GO_BUGFIX_SANDBOX={sandbox!r} (use local or docker)")
+
     go_binary = shutil.which("go")
     if go_binary is None:
         return GoTestRun({}, "", infra_error="go toolchain not found on PATH")
