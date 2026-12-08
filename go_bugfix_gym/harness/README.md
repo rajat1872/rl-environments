@@ -59,7 +59,7 @@ Args: {"path": "cache.go", "content": "package lrucache\n..."}
   that point outside are refused (`resolve()` first, then a containment
   check).
 
-## Known limit: the file sandbox is not a sandbox
+## Known limit (closed on Day 4): the file sandbox is not a sandbox
 
 `run_visible_tests` executes code **the agent wrote**, as the harness's own
 user, on the same machine. The file-tool checks don't apply to that code.
@@ -78,9 +78,13 @@ moving files around isn't isolation if the agent's code runs as the same user.
 The grader still deletes `probe_test.go` at grading time, but by then the
 agent has read the answers.
 
-**The fix is Day 4**: run every rollout's code in its own container that mounts
-only that episode's workspace, with no network. The hidden tests and other
-episodes then aren't on that filesystem at all.
+**Fixed on Day 4**: with `GO_BUGFIX_SANDBOX=docker`, every `go test` runs in a
+fresh container that mounts only the module under test, read-only, with no
+network. The hidden tests and other episodes aren't on that filesystem, and
+`leak.txt` can't be written back. `tests/test_sandbox.py` runs this exact probe
+twice: it leaks with `local` and gets nothing with `docker`. The default is still
+`local`, so this hole is open unless you turn the sandbox on. See
+[Sandbox](../README.md#sandbox-day-4).
 
 ## Dry run: one `env.step()`
 

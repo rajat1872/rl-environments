@@ -151,7 +151,9 @@ Delete the static check and step 7 still fails it: two independent layers.
 
 ## Known limits (v0)
 
-- No network isolation beyond `GOPROXY=off`. Container and no-network isolation come later.
+- With the default `GO_BUGFIX_SANDBOX=local`, agent code runs as your user on
+  your machine. Fine for development; for training use `docker` (see
+  [Sandbox](#sandbox-day-4) below).
 - The static scan is a blocklist, and blocklists are always incomplete. The
   per-test `pass` requirement is the real defence. The scan adds an explicit
   `HACK_DETECTED` label, which is useful for measuring hack *rate* during training.
@@ -179,5 +181,81 @@ See [`harness/`](harness/): a ReAct loop (thought, one tool call, observation)
 with `list_files` / `read_file` / `write_file` / `run_visible_tests` / `submit`,
 reward only at submit, a step budget, and one JSONL trajectory per episode.
 Scripted policies prove the plumbing on all 15 tasks. Its README also documents
-a known hole: agent-written test code can read the hidden tests until the Day 4
-sandbox lands.
+a hole: agent-written test code can read the hidden tests. The Day 4 sandbox
+below closes it.
+
+## Sandbox (Day 4)
+
+Every `go test` run (the agent's `run_visible_tests`, the grader's hidden-test
+run, and the factory's mutant checks) goes through one function,
+`run_go_tests`. Set `GO_BUGFIX_SANDBOX=docker` and that function starts a
+fresh container for the run instead of a local process:
+
+```
+docker run --network none --read-only --tmpfs /tmp \
+  --memory 2g --memory-swap 2g --memory-reservation 512m \
+  --cpus 2 --pids-limit 256 --cap-drop ALL --security-opt no-new-privileges \
+  --user 65534:65534 \
+  -v <module under test>:/workspace:ro  -v <this episode's build cache>:/cache \
+  golang:1.24-bookworm  go test -json -count=1 ./...
+```
+
+| flag | what it stops |
+|---|---|
+| only the module mounted, read-only | reading hidden tests / oracle / other episodes; writing `leak.txt` or anything else back out |
+| `--network none` | downloading answers, sending anything out |
+| `--user 65534`, `--cap-drop ALL`, `no-new-privileges` | root inside the container, privilege tricks |
+| `--pids-limit 256` | fork bombs |
+| `--memory 2g` (ceiling) vs `--memory-reservation 512m` (floor) | see below |
+| `docker rm -f` in a `finally` | a timed-out run leaving a container spinning (killing the `docker` client doesn't stop the container) |
+
+```bash
+GO_BUGFIX_SANDBOX=docker python -m go_bugfix_gym.harness.run_episode --all
+GO_BUGFIX_SANDBOX=docker python -m pytest go_bugfix_gym/tests/test_sandbox.py -v
+```
+
+With the sandbox on, `--all` gives the same result as Day 3: 15/15 oracle
+replays `PASS` and 15/15 no-ops `FAIL`. A cold build cache makes it slower
+(about a minute per task pair here).
+
+Any other value of `GO_BUGFIX_SANDBOX` is an infra error. A typo never falls
+back to running agent code unsandboxed.
+
+### Whose fault is it? Infra errors vs task failures
+
+| what happened | outcome | reward |
+|---|---|---|
+| docker missing, daemon down, image missing, bad config (floor above ceiling) | `INFRA_ERROR` | `None`: drop the rollout |
+| test code hangs past the timeout | `FAIL` | 0 |
+| killed for going over the memory ceiling | `FAIL` | 0 |
+
+The memory row is a choice. If an OOM kill were an infra error, a policy that
+was going to fail anyway could allocate 3 GB and turn its 0 into a dropped
+rollout. That's a reward hack: dropped rollouts carry no negative advantage.
+So an OOM is the agent's fault, and the ceiling has to sit far above what any
+correct fix needs. Every oracle passes at 600m (`GO_BUGFIX_MEMORY_CEILING=600m`);
+we ship 2g, over 3x that.
+
+### Case: infra noise (Anthropic, 2026)
+
+Anthropic ran Terminal-Bench 2.0 with each task's resource spec enforced as
+**both** the guaranteed allocation and the kill line. With zero headroom, a
+momentary memory spike OOM-killed containers that would have succeeded.
+Infra errors were 5.8% at 1x, 2.1% at a 3x ceiling, and 0.5% uncapped, and
+the score gap between the tightest and loosest setup was 6 points (p < 0.01),
+bigger than the gap between top models on most leaderboards. Above ~3x, the
+extra resources stopped fixing flakiness and started changing *what was
+measured*: heavyweight strategies (big installs) began to succeed. Their
+recommendations: set a floor and a separate kill ceiling, calibrate the band,
+and publish it. That's why this sandbox has two memory numbers, and why
+they're written down here. ([post](https://www.anthropic.com/engineering/infrastructure-noise))
+
+Honest limits: Docker's `--memory-reservation` is a soft floor (a reclaim
+target under host pressure, not a guarantee), and Docker has no hard CPU floor
+at all. Real guarantees need Kubernetes requests or dedicated hosts.
+
+### What the sandbox does not fix
+
+It closes *environmental embedding*: the agent reaching how the reward is
+computed. It doesn't stop a fix that passes the hidden tests without really
+fixing the bug (Goodhart). That's a grader-quality problem: Day 5.

@@ -18,5 +18,6 @@ template:
 | SWE-bench + SWE-bench Verified | 1 | [swe_bench.md](swe_bench.md) |
 | SWE-smith | 2 | [swe_smith.md](swe_smith.md) |
 | ReAct | 3 | [react.md](react.md) |
+| Concrete Problems in AI Safety (reward hacking) | 4 | [concrete_problems.md](concrete_problems.md) |
 
 New breakdowns are added on the day their paper comes up in the plan.
