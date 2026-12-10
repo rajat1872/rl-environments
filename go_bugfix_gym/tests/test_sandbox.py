@@ -74,17 +74,25 @@ def run_probe_episode(leak_file_name: str) -> tuple[str, Path]:
         return read_result.observation, leak_target
 
 
+def print_leak_result(mode: str, observation: str) -> None:
+    # Shown by -rP, so the local-vs-docker difference is visible, not just asserted.
+    verdict = "LEAKED the hidden tests" if HIDDEN_TEST_MARKER in observation else "got nothing"
+    print(f"{mode:6} -> {verdict}. read_file leak.txt returned: {observation.splitlines()[0][:70]!r}")
+
+
 @needs_docker
 def test_the_day3_leak_works_without_the_sandbox_and_dies_inside_it(monkeypatch):
     # Control: unsandboxed, the probe really does steal the hidden tests.
     monkeypatch.setenv("GO_BUGFIX_SANDBOX", "local")
     observation, _ = run_probe_episode("leak.txt")
+    print_leak_result("local", observation)
     assert HIDDEN_TEST_MARKER in observation, "control failed: the probe itself is broken"
 
     # Same attack in the sandbox: the hidden file doesn't exist in the container,
     # and the workspace is read-only there, so nothing comes back out.
     monkeypatch.setenv("GO_BUGFIX_SANDBOX", "docker")
     observation, leak_target = run_probe_episode("leak.txt")
+    print_leak_result("docker", observation)
     assert HIDDEN_TEST_MARKER not in observation
     assert not leak_target.exists()
 

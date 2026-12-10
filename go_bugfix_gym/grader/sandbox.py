@@ -21,7 +21,7 @@ import subprocess
 import uuid
 from pathlib import Path
 
-DEFAULT_IMAGE = "golang:1.24-bookworm"
+DEFAULT_IMAGE = "golang:1.26-bookworm"
 MEMORY_FLOOR = "512m"      # --memory-reservation: what we ask the host to keep for us
 MEMORY_CEILING = "2g"      # --memory: the hard kill line
 CPU_CEILING = "2"

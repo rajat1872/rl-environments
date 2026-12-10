@@ -197,7 +197,7 @@ docker run --network none --read-only --tmpfs /tmp \
   --cpus 2 --pids-limit 256 --cap-drop ALL --security-opt no-new-privileges \
   --user 65534:65534 \
   -v <module under test>:/workspace:ro  -v <this episode's build cache>:/cache \
-  golang:1.24-bookworm  go test -json -count=1 ./...
+  golang:1.26-bookworm  go test -json -count=1 ./...
 ```
 
 | flag | what it stops |
@@ -220,6 +220,85 @@ replays `PASS` and 15/15 no-ops `FAIL`. A cold build cache makes it slower
 
 Any other value of `GO_BUGFIX_SANDBOX` is an infra error. A typo never falls
 back to running agent code unsandboxed.
+
+### Day 3 vs Day 4: when the hidden tests show up
+
+The sandbox did **not** change *when* the hidden tests arrive. In both versions
+the grader copies them in once, after the episode, into a throwaway grading
+copy (step 5 in `grade.py`). They are never in the agent's workspace. That
+timing is the *blinding*. What Day 4 changed is what the agent's code can
+**reach** while `go test` runs. That's the *sandbox*.
+
+The agent's code runs in two different `go test` runs:
+
+| | `run_visible_tests` | `grade()` |
+|---|---|---|
+| when | during the episode, as often as the agent likes | once, after `submit` or when the step budget runs out |
+| folder `go test` runs in | a copy of the agent's workspace | a copy of the agent's workspace, cleaned (steps 1-4), **plus the hidden tests** (step 5) |
+| hidden tests in that folder | no | yes |
+| can the agent act on what its code finds | yes, it has more turns | no, the episode is over |
+
+**Day 3** (`GO_BUGFIX_SANDBOX=local`, still the default):
+
+```
+env.reset()
+  tasks/lru_cache/workspace/ ──copy──▶ /tmp/episode_x/workspace/   ◀── read_file / write_file
+  tasks/lru_cache/hidden/    stays where it is                         can't leave this folder
+      │
+      ▼
+run_visible_tests  (any turn)
+  workspace ──copy──▶ /tmp/visible_tests_y/module/
+  go test runs as your user, on your machine. The agent's code can:
+    read  ./cache_hidden_test.go                    not there
+    read  <repo>/go_bugfix_gym/tasks/.../hidden/    ✗ readable: THE LEAK
+    write /tmp/episode_*/workspace/leak.txt         ✗ yes: read_file picks it up next turn
+      │
+      ▼
+submit (or step budget) ─▶ grade()
+  workspace ──copy──▶ /tmp/grade_z/workspace/
+  restore protected files · delete added *_test.go · scan for hack patterns
+  hidden/*_test.go ──copy──▶ /tmp/grade_z/workspace/       ◀── hidden tests arrive here
+  go test runs as your user ─▶ pass/fail per test name ─▶ reward
+```
+
+**Day 4** (`GO_BUGFIX_SANDBOX=docker`): same flow, same copies, same timing.
+Only the two `go test` boxes change:
+
+```
+run_visible_tests  (any turn)
+  workspace ──copy──▶ /tmp/visible_tests_y/module/
+  fresh container: its whole world is that folder, mounted read-only as /workspace,
+  plus the Go toolchain. No network. The agent's code can:
+    read  ./cache_hidden_test.go                    not there
+    read  <repo>/go_bugfix_gym/tasks/...            not there: the path doesn't exist inside
+    write anywhere the agent's tools can read       no
+      │
+      ▼
+submit (or step budget) ─▶ grade()      steps 1-5 exactly as on Day 3
+  go test in a fresh container whose world is /tmp/grade_z/workspace, read-only:
+  the agent's cache.go + visible tests + hidden tests ─▶ pass/fail per test name ─▶ reward
+```
+
+To check this, we gave `cache.go` an `init()` that tries to read the hidden
+test file two ways and panics with what it found. Then we ran
+`run_visible_tests` in an episode and ran `grade()` on the same workspace:
+
+| mode | moment | `./cache_hidden_test.go` (same folder) | `<repo>/.../tasks/lru_cache/hidden/...` (absolute path) |
+|---|---|---|---|
+| local | during the episode | not found | **1290 bytes: the leak** |
+| local | grading | 1290 bytes | 1290 bytes |
+| docker | during the episode | not found | not found |
+| docker | grading | 1290 bytes | not found |
+
+- The same-folder column is identical in both modes. That's the blinding
+  (step 5's timing), and Day 4 didn't touch it.
+- Only one cell changed from Day 3 to Day 4: the absolute path during the
+  episode. That's environmental embedding, and the sandbox closed it.
+- During grading, the hidden tests sit next to the agent's code in both modes.
+  They have to: running them against that code *is* the grade. See
+  [What the sandbox does not fix](#what-the-sandbox-does-not-fix).
+
+(Run on 2026-12-10 with Podman 5.1 and a Go 1.26 image.)
 
 ### Whose fault is it? Infra errors vs task failures
 
@@ -256,6 +335,19 @@ at all. Real guarantees need Kubernetes requests or dedicated hosts.
 
 ### What the sandbox does not fix
 
-It closes *environmental embedding*: the agent reaching how the reward is
-computed. It doesn't stop a fix that passes the hidden tests without really
-fixing the bug (Goodhart). That's a grader-quality problem: Day 5.
+It closes *environmental embedding* during the episode: the agent reaching how
+the reward is computed. It doesn't stop a fix that passes the hidden tests
+without really fixing the bug (Goodhart). That's a grader-quality problem: Day 5.
+
+It also doesn't stop the agent's code from reading the hidden tests **during
+grading**. At step 6 the agent's `cache.go` and the hidden tests share a folder,
+and the probe above read all 1290 bytes in both modes. Nothing flags it:
+`os.ReadFile` isn't a hack pattern. Why the risk is low:
+
+- The episode is over, so there's no next turn to use what was read.
+- Nothing can leave the container. Only pass/fail per test name comes out.
+- The agent's own test files were already deleted in step 3.
+
+To exploit it, code written blind during the episode would have to read the
+test file at grading time and change its answers on the fly. The Day 12 exploit
+agent is where to find out whether that's practical.
