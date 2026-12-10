@@ -11,7 +11,7 @@ Everything here is built and tested against that.
 
 | env | what | status |
 |---|---|---|
-| [`go_bugfix_gym`](go_bugfix_gym/) | Fix a planted bug in a Go module; graded on hidden tests by a grader hardened against known reward hacks | 3 hand-written + 12 generated tasks; [task factory](go_bugfix_gym/factory/) with execution QA; [ReAct agent harness](go_bugfix_gym/harness/) with JSONL trajectories; [Docker sandbox](go_bugfix_gym/README.md#sandbox-day-4) per test run (no network, workspace read-only); 14 grader tests, 28 required-test checks, 24 harness tests, 7 sandbox tests |
+| [`go_bugfix_gym`](go_bugfix_gym/) | Fix a planted bug in a Go module; graded on hidden tests by a grader hardened against known reward hacks | 3 hand-written + 12 generated tasks; [task factory](go_bugfix_gym/factory/) with execution QA; [ReAct agent harness](go_bugfix_gym/harness/) with JSONL trajectories; [Docker sandbox](go_bugfix_gym/README.md#sandbox-day-4) per test run (no network, workspace read-only); 14 grader tests, 34 required-test checks, 24 harness tests, 7 sandbox tests; [grader audit](go_bugfix_gym/audit/): precision 0.67 → 1.00 on 17 labelled patches, 13 audit tests |
 
 ## Layout
 

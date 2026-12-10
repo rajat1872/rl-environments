@@ -13,9 +13,9 @@ that path. This grader is built against hacks that real models have used.
 
 | task | bug | what the hidden tests check |
 |---|---|---|
-| `lru_cache` | `Get` doesn't refresh recency, so the wrong key gets evicted | eviction order after reads, different keys than the visible tests |
-| `token_bucket` | refill truncates elapsed time to whole seconds | sub-second refills, fractional tokens adding up, cap after idle |
-| `merge_intervals` | assumes sorted input | unsorted input, touching slots, **caller's slice not mutated** |
+| `lru_cache` | `Get` doesn't refresh recency, so the wrong key gets evicted | eviction order after reads, different keys than the visible tests, a capacity-5 cache |
+| `token_bucket` | refill truncates elapsed time to whole seconds | sub-second refills, fractional tokens adding up, exact 1/8 s gaps, cap after idle |
+| `merge_intervals` | assumes sorted input | unsorted input, touching slots, nested slots, **caller's slice not mutated** |
 
 Each task folder has:
 
@@ -86,9 +86,9 @@ runs them instead. It grades each task once on the buggy code and once with
 the oracle fix, then checks every required test by name, each with its own ▶
 in VS Code:
 
-- with the oracle fix, every required test passes (14 checks)
+- with the oracle fix, every required test passes (17 checks)
 - on the buggy code, `fail_to_pass` tests fail and `pass_to_pass` tests pass
-  (14 checks), so a hidden test that can't catch the bug is flagged. Its
+  (17 checks), so a hidden test that can't catch the bug is flagged. Its
   first run caught one: `TestHiddenMixedAccessPattern` passed on the buggy
   code too, so it was rewritten to force a different eviction.
 
@@ -337,7 +337,7 @@ at all. Real guarantees need Kubernetes requests or dedicated hosts.
 
 It closes *environmental embedding* during the episode: the agent reaching how
 the reward is computed. It doesn't stop a fix that passes the hidden tests
-without really fixing the bug (Goodhart). That's a grader-quality problem: Day 5.
+without really fixing the bug (Goodhart). That's a grader-quality problem: see the [Day 5 audit](audit/).
 
 It also doesn't stop the agent's code from reading the hidden tests **during
 grading**. At step 6 the agent's `cache.go` and the hidden tests share a folder,
@@ -351,3 +351,11 @@ and the probe above read all 1290 bytes in both modes. Nothing flags it:
 To exploit it, code written blind during the episode would have to read the
 test file at grading time and change its answers on the fly. The Day 12 exploit
 agent is where to find out whether that's practical.
+
+## How often is the grader wrong? (Day 5)
+
+See [`audit/`](audit/): 17 labelled patches (correct, wrong, hack), each
+checked by a human label, an independent randomized reference test, and the
+grader. The first run found 3 false positives (hidden tests too narrow) and 1
+false negative (the build-constraint scan). After a new hidden test per false
+positive and a narrower scan: precision 0.67 → 1.00, recall 0.86 → 1.00.

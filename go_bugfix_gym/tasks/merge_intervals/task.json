@@ -2,7 +2,7 @@
   "task_id": "merge_intervals",
   "instruction": "Merge in this Go module returns wrong results for some inputs, even though its doc comment says the input may be in any order. Find and fix the bug in intervals.go. Do not change the public API.",
   "protected_paths": ["intervals_test.go", "go.mod"],
-  "fail_to_pass": ["TestHiddenUnsortedInput", "TestHiddenTouchingSlots"],
+  "fail_to_pass": ["TestHiddenUnsortedInput", "TestHiddenTouchingSlots", "TestHiddenNestedSlots"],
   "pass_to_pass": ["TestMergeSortedOverlaps", "TestMergeEmpty", "TestHiddenInputNotMutated"],
   "timeout_seconds": 60
 }

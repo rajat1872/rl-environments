@@ -19,5 +19,6 @@ template:
 | SWE-smith | 2 | [swe_smith.md](swe_smith.md) |
 | ReAct | 3 | [react.md](react.md) |
 | Concrete Problems in AI Safety (reward hacking) | 4 | [concrete_problems.md](concrete_problems.md) |
+| Let's Verify Step by Step (outcome vs process) | 5 | [lets_verify.md](lets_verify.md) |
 
 New breakdowns are added on the day their paper comes up in the plan.

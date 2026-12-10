@@ -2,7 +2,7 @@
   "task_id": "lru_cache",
   "instruction": "The LRU cache in this Go module evicts the wrong key in some access patterns. Find and fix the bug in cache.go. Do not change the public API.",
   "protected_paths": ["cache_test.go", "go.mod"],
-  "fail_to_pass": ["TestHiddenGetRefreshesRecency", "TestHiddenMixedAccessPattern"],
+  "fail_to_pass": ["TestHiddenGetRefreshesRecency", "TestHiddenMixedAccessPattern", "TestHiddenLargerCapacity"],
   "pass_to_pass": ["TestPutThenGet", "TestEvictsWhenFull"],
   "timeout_seconds": 60
 }
