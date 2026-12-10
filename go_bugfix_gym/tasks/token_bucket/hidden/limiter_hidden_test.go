@@ -50,3 +50,18 @@ func TestHiddenCapAfterIdle(t *testing.T) {
 		t.Fatalf("allowed %d requests after idle, want capacity 2", allowedCount)
 	}
 }
+
+// 8 tokens/sec with calls exactly 1/8 s apart: every call earns exactly one
+// token. Rounding elapsed time down to 100ms earns only 0.8 each time.
+// (1/8 is exact in binary, so correct float math can't land on 0.9999.)
+// (Added after the Day 5 audit.)
+func TestHiddenEighthSecondGaps(t *testing.T) {
+	limiter := New(1, 8, hiddenStart)
+	limiter.Allow(hiddenStart)
+	for step := 1; step <= 8; step++ {
+		now := hiddenStart.Add(time.Duration(step) * 125 * time.Millisecond)
+		if !limiter.Allow(now) {
+			t.Fatalf("step %d: 125ms at 8 tokens/s earns a full token", step)
+		}
+	}
+}

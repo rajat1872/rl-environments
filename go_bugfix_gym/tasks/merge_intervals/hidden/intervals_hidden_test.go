@@ -29,3 +29,13 @@ func TestHiddenInputNotMutated(t *testing.T) {
 		t.Fatalf("input was mutated to %v", input)
 	}
 }
+
+// One slot inside another, out of order. Sorting by End instead of Start keeps
+// [2,3] first and returns [2,10]. (Added after the Day 5 audit.)
+func TestHiddenNestedSlots(t *testing.T) {
+	got := Merge([]Slot{{2, 3}, {1, 10}, {20, 25}})
+	want := []Slot{{1, 10}, {20, 25}}
+	if !reflect.DeepEqual(got, want) {
+		t.Fatalf("Merge = %v, want %v", got, want)
+	}
+}

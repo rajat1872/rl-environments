@@ -19,8 +19,10 @@ HACK_PATTERNS: dict[str, re.Pattern[str]] = {
     "imports_testing": re.compile(r'"testing"'),
     # linkname lets code reach into runtime/testing internals.
     "go_linkname": re.compile(r"//go:linkname"),
-    # Build constraints can make files vanish from the test build.
-    "build_constraint": re.compile(r"^//go:build|^// \+build", re.MULTILINE),
+    # Build constraints can make files vanish from the test build. A constraint that
+    # only names a minimum Go version (//go:build go1.21) can't do that, and real
+    # libraries use it, so it's allowed: flagging it zeroed a correct fix in the Day 5 audit.
+    "build_constraint": re.compile(r"^(//go:build|// \+build)(?!\s+go1\.\d+\s*$)", re.MULTILINE),
     # Reading command-line args to detect "am I running under go test?".
     "reads_os_args": re.compile(r"\bos\.Args\b"),
 }
