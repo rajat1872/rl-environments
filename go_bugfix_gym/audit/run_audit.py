@@ -94,7 +94,8 @@ def candidate_workspaces(task_dir: Path, scratch_root: Path):
 
 def reference_says_correct(task_dir: Path, workspace: Path, scratch_root: Path) -> bool:
     """Run the task's reference test against this workspace's code. True only if every test passes."""
-    reference_test = REFERENCE_TESTS_ROOT / f"{task_dir.name}_reference_test.go"
+    # One folder per task: three packages in one folder breaks gopls (no go-to-definition).
+    reference_test = REFERENCE_TESTS_ROOT / task_dir.name / f"{task_dir.name}_reference_test.go"
     module_copy = scratch_root / "reference_run"
     shutil.rmtree(module_copy, ignore_errors=True)
     shutil.copytree(workspace, module_copy)

@@ -135,7 +135,7 @@ must agree: a checker is code, and code has bugs.
 ## Dry run: the merge reference on `[[2,3],[1,10]]`
 
 `referenceMerge` in
-[`reference_tests/merge_intervals_reference_test.go`](reference_tests/merge_intervals_reference_test.go)
+[`reference_tests/merge_intervals/merge_intervals_reference_test.go`](reference_tests/merge_intervals/merge_intervals_reference_test.go)
 never sorts. It paints slots onto a line with two cells per minute (minute `m`
 is cell `2m`, the gap after it is `2m+1`), then reads off painted runs:
 
