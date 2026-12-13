@@ -359,3 +359,64 @@ checked by a human label, an independent randomized reference test, and the
 grader. The first run found 3 false positives (hidden tests too narrow) and 1
 false negative (the build-constraint scan). After a new hidden test per false
 positive and a narrower scan: precision 0.67 → 1.00, recall 0.86 → 1.00.
+
+## pass@k and pass^k (Day 6)
+
+One rollout per task tells you almost nothing about a policy. Sample n per task,
+count c that scored 1.0, then for k ≤ n
+([`metrics/pass_at_k.py`](metrics/pass_at_k.py)):
+
+| metric | formula | question it answers |
+|---|---|---|
+| pass@k | `1 - C(n-c, k) / C(n, k)` | if I try k times, does **at least one** pass? (best-of-k with a verifier) |
+| pass^k | `C(c, k) / C(n, k)` | if I try k times, do **all** of them pass? (can a user rely on it?) |
+
+Both average over every way of picking k of the n attempts, not just the first k,
+so they're unbiased. Tasks are weighted equally. Rollouts with reward `None`
+(infra) are dropped, never counted as failures (Day 4).
+
+Real run: a coin-flip policy (plays the known fix with probability p, otherwise
+wanders until truncation) through the real harness and grader, 4 rollouts per
+hand-written task:
+
+```
+python -m go_bugfix_gym.metrics.pass_at_k --sample 4 --success-rate 0.3 0.8 --k 1 2 4 \
+    --tasks lru_cache merge_intervals token_bucket --out rollouts.jsonl
+
+coin-flip policy, success rate 0.3, 4 samples per task: 3 tasks, 0 infra rollouts dropped
+    pass@1    pass@2    pass@4    pass^1    pass^2    pass^4
+     0.083     0.167     0.333     0.083     0.000     0.000
+
+coin-flip policy, success rate 0.8, 4 samples per task: 3 tasks, 0 infra rollouts dropped
+    pass@1    pass@2    pass@4    pass^1    pass^2    pass^4
+     0.833     1.000     1.000     0.833     0.667     0.333
+```
+
+The rollouts are saved in [`metrics/coin_flip_rollouts.jsonl`](metrics/coin_flip_rollouts.jsonl)
+(`--results` re-scores them, one table per policy).
+
+### Dry run: the 0.8 policy
+
+Correct counts out of n = 4: `lru_cache` 3, `merge_intervals` 4, `token_bucket` 3.
+
+| task | c | pass@1 = c/4 | pass@2 = 1 - C(4-c,2)/C(4,2) | pass^2 = C(c,2)/C(4,2) | pass^4 = C(c,4)/C(4,4) |
+|---|---|---|---|---|---|
+| lru_cache | 3 | 0.75 | 1 - C(1,2)/6 = 1 - 0/6 = **1.0** | 3/6 = **0.5** | C(3,4) = **0** |
+| merge_intervals | 4 | 1.0 | 1 - C(0,2)/6 = **1.0** | 6/6 = **1.0** | **1** |
+| token_bucket | 3 | 0.75 | **1.0** | **0.5** | **0** |
+| mean | | **0.833** | **1.000** | **0.667** | **0.333** |
+
+Read it this way: with a verifier picking the best of 2 tries, this policy
+solves everything (pass@2 = 1.0). Run it 4 times in a row, and only 1 task in 3
+comes out right every time (pass^4 = 0.333). pass@k climbs with k; pass^k falls.
+The gap between them is the policy's inconsistency.
+
+Note the 0.3 run got 1 success in 12 tries, not the 3.6 you'd expect. With n = 4,
+the estimate is noisy; real evals use larger n.
+
+## As a verifiers environment (Day 6)
+
+The tasks also ship as a verifiers v1 environment: [`environments/go_bugfix`](../environments/go_bugfix/).
+`grade()` was split into `prepare_graded_copy()` (steps 1-5), `run_go_tests()` (step 6)
+and `decide_outcome()` (step 7), so the environment reuses the audited grader and
+only swaps where `go test` runs.

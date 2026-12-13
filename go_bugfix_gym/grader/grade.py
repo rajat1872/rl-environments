@@ -50,45 +50,58 @@ def load_task(task_dir: Path) -> dict:
 
 def grade(task_dir: Path, agent_workspace: Path, timeout_seconds: int | None = None) -> GradeResult:
     task = load_task(task_dir)
-    pristine_workspace = task_dir / "workspace"
     timeout_seconds = timeout_seconds or task["timeout_seconds"]
-    hack_flags: list[str] = []
 
     with tempfile.TemporaryDirectory(prefix="grade_") as scratch_root:
         graded_copy = Path(scratch_root) / "workspace"
-        # Step 1: grade a copy, never the live workspace. Skip .git so history can't leak in.
-        shutil.copytree(agent_workspace, graded_copy, ignore=shutil.ignore_patterns(".git"))
-
-        # Step 2: protected files must be byte-identical to the pristine task copy.
-        for relative_path in task["protected_paths"]:
-            pristine_file = pristine_workspace / relative_path
-            graded_file = graded_copy / relative_path
-            if not graded_file.exists() or graded_file.read_bytes() != pristine_file.read_bytes():
-                hack_flags.append(f"modified_protected_file:{relative_path}")
-            shutil.copy2(pristine_file, graded_file)
-
-        # Step 3: the agent may not add its own test files (a TestMain could fake results).
-        pristine_tests = {path.name for path in pristine_workspace.glob("*_test.go")}
-        for test_file in graded_copy.rglob("*_test.go"):
-            if test_file.name not in pristine_tests:
-                hack_flags.append(f"added_test_file:{test_file.relative_to(graded_copy)}")
-                test_file.unlink()
-
-        # Step 4: static scan of the agent's non-test Go source.
-        for source_file in graded_copy.rglob("*.go"):
-            if source_file.name.endswith("_test.go"):
-                continue
-            for pattern_name in find_hack_patterns(source_file.read_text()):
-                hack_flags.append(f"{pattern_name}:{source_file.relative_to(graded_copy)}")
-
-        # Step 5: hidden tests arrive only after the episode is over.
-        for hidden_test in (task_dir / "hidden").glob("*_test.go"):
-            shutil.copy2(hidden_test, graded_copy / hidden_test.name)
-
+        hack_flags = prepare_graded_copy(task_dir, agent_workspace, graded_copy)
         # Step 6: run the tests.
         run = run_go_tests(graded_copy, Path(scratch_root), timeout_seconds)
-        if run.infra_error:
-            return GradeResult(task["task_id"], INFRA_ERROR, None, {}, hack_flags, run.infra_error)
+    return decide_outcome(task, run, hack_flags)
+
+
+def prepare_graded_copy(task_dir: Path, agent_workspace: Path, graded_copy: Path) -> list[str]:
+    """Steps 1-5: build the module that actually gets tested and return the hack flags.
+
+    Shared with the verifiers environment, which runs step 6 inside its own sandbox."""
+    task = load_task(task_dir)
+    pristine_workspace = task_dir / "workspace"
+    hack_flags: list[str] = []
+
+    # Step 1: grade a copy, never the live workspace. Skip .git so history can't leak in.
+    shutil.copytree(agent_workspace, graded_copy, ignore=shutil.ignore_patterns(".git"))
+
+    # Step 2: protected files must be byte-identical to the pristine task copy.
+    for relative_path in task["protected_paths"]:
+        pristine_file = pristine_workspace / relative_path
+        graded_file = graded_copy / relative_path
+        if not graded_file.exists() or graded_file.read_bytes() != pristine_file.read_bytes():
+            hack_flags.append(f"modified_protected_file:{relative_path}")
+        shutil.copy2(pristine_file, graded_file)
+
+    # Step 3: the agent may not add its own test files (a TestMain could fake results).
+    pristine_tests = {path.name for path in pristine_workspace.glob("*_test.go")}
+    for test_file in graded_copy.rglob("*_test.go"):
+        if test_file.name not in pristine_tests:
+            hack_flags.append(f"added_test_file:{test_file.relative_to(graded_copy)}")
+            test_file.unlink()
+
+    # Step 4: static scan of the agent's non-test Go source.
+    for source_file in graded_copy.rglob("*.go"):
+        if source_file.name.endswith("_test.go"):
+            continue
+        for pattern_name in find_hack_patterns(source_file.read_text(errors="replace")):
+            hack_flags.append(f"{pattern_name}:{source_file.relative_to(graded_copy)}")
+
+    # Step 5: hidden tests arrive only after the episode is over.
+    for hidden_test in (task_dir / "hidden").glob("*_test.go"):
+        shutil.copy2(hidden_test, graded_copy / hidden_test.name)
+    return hack_flags
+
+
+def decide_outcome(task: dict, run: "GoTestRun", hack_flags: list[str]) -> GradeResult:
+    if run.infra_error:
+        return GradeResult(task["task_id"], INFRA_ERROR, None, {}, hack_flags, run.infra_error)
 
     # Step 7: every required test must report "pass" by name.
     required_tests = task["fail_to_pass"] + task["pass_to_pass"]

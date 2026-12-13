@@ -45,6 +45,19 @@ class WanderingPolicy:
         return format_turn("Let me look at the files again.", "list_files")
 
 
+class CoinFlipPolicy:
+    """Plays the known fix with probability success_rate, otherwise wanders until truncation.
+
+    Not a model: it exists so pass@k / pass^k have real graded rollouts to count."""
+
+    def __init__(self, task_dir: Path, success_rate: float, rng):
+        self.name = f"coin_flip_{success_rate}"
+        self.inner = ReplayKnownFixPolicy(task_dir) if rng.random() < success_rate else WanderingPolicy()
+
+    def act(self, observation: str) -> str:
+        return self.inner.act(observation)
+
+
 class ReplayKnownFixPolicy:
     name = "replay_known_fix"
 
