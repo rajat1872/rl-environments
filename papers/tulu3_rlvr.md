@@ -6,8 +6,16 @@
 ## TL;DR
 
 - RLVR is plain RL (they used PPO) where the reward model is swapped for a **checker**: 10 points if a program says the answer is right, 0 otherwise. No learned judge.
+  - Before this, RLHF was the recipe: humans compare answers, a **reward model** (a neural net) learns to guess their preference, and PPO trains the policy to score high on that guess. Under that pressure the policy finds where the guess is wrong (reward hacking).
+  - RLVR keeps PPO and changes only where the reward comes from: a program that knows the answer. "Plain RL" means the algorithm is nothing new.
+  - Example, GSM8K's first training problem: "Natalia sold clips to 48 of her friends in April, and then she sold half as many clips in May. How many clips did Natalia sell altogether in April and May?" The checker pulls the final number out of the response: 72 scores 10, anything else 0. The working before it isn't checked.
 - It is the name for what every reasoning-RL run since does: GSM8K/MATH answers checked by exact match, instruction constraints checked by code.
+  - Tulu 3 (AI2, Nov 2024) didn't invent rewarding a checked answer (code RL already rewarded passing unit tests). It made it a clear recipe and gave it the name that stuck. DeepSeek-R1 (Jan 2025, Day 20) did the same at much larger scale, with GRPO instead of PPO.
+  - Exact match: extract the final answer and compare it with the known one. Constraint checked by code: a few lines per rule, e.g. "no commas" is `"," not in response` and "at least 300 words" is `len(response.split()) >= 300` (illustrations, not Tulu 3's code).
 - It helped the skills it targeted, a little, and still **overoptimized** when the policy was allowed to drift too far (too much KL).
+  - Targeted skills are the three it trained on: GSM8K, MATH, IFEval. 8B gained 1-3 points; 70B gained nothing on GSM8K. RL only learns from problems the model *sometimes* solves (always 0 or always 10 leaves nothing to reinforce), and after SFT and DPO the model already solved most of them.
+  - Checked vs unchecked: the reward sees only the final answer or the one rule. Everything else (the working, writing quality, knowledge, coding, chat, safety) earns nothing and is protected only by the KL penalty. Low β makes drifting cheap, so the model trades unchecked skills for small gains on checked ones.
+  - How they knew: a separate evaluation suite the training never sees (the benchmarks' test splits, plus knowledge, coding, chat and safety benchmarks). Low-β runs reached GSM8K 89.4 and IFEval 84.8 there, but the suite's average fell, so they weren't shipped. Without a second measurement the optimizer can't see, overoptimization is invisible: the reward curve just keeps going up.
 
 ## The problem it solves
 
