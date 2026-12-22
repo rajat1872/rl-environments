@@ -18,15 +18,19 @@ vf-validate go-bugfix --runtime.type docker -c 2
 - **gold:** apply the task's oracle fix, grade it, expect 1.0
 - **noop:** grade the untouched workspace, expect 0.0
 
-Real output, all 15 tasks, `-c 2` (two at a time):
+Real output, all 176 tasks (3 hand-written + 173 generated), `-c 2` (two at a time),
+82 min 39.6 s wall time, 45.6-66.0 s per task:
 
 ```
-idx=0  valid=True reason=valid (48.1s)
-idx=1  valid=True reason=valid (47.9s)
+idx=0   valid=True reason=valid (1m 6s)
+idx=1   valid=True reason=valid (1m 6s)
 ...
-idx=14 valid=True reason=valid (29.1s)
-{"outcomes": {"error": 0, "invalid": 0, "missing": 0, "timeout": 0, "unchecked": 0, "valid": 15}, "total": 15, "valid_rate": 1.0}
+idx=175 valid=True reason=valid (1m 0s)
+"checks": {"gold": {... "valid": 176}, "noop": {... "valid": 176}}
+"outcomes": {"error": 0, "invalid": 0, "missing": 0, "timeout": 0, "unchecked": 0, "valid": 176}, "total": 176, "valid_rate": 1.0
 ```
+
+The Day 6 run on the original 15 tasks was also 15/15, about 30-48 s each.
 
 To run a model on it: `vf-run go-bugfix -n 1 -r 1 --model <model>` (needs a model key).
 
@@ -34,7 +38,7 @@ To run a model on it: `vf-run go-bugfix -n 1 -r 1 --model <model>` (needs a mode
 
 | verifiers piece | here |
 |---|---|
-| `Taskset.load()` | one `GoBugfixTask` per task folder (3 hand-written + 12 generated) |
+| `Taskset.load()` | one `GoBugfixTask` per task folder (3 hand-written + 173 generated) |
 | `TaskData` | prompt (task instruction + how to work), `task_id`, image `golang:1.26-bookworm`, workdir `/workspace` |
 | `Task.setup` | writes the **visible** workspace only. Hidden tests and the oracle never enter the agent's box |
 | scoring mode | `isolated` by default: grading runs in a fresh container that only gets `/workspace` back |
@@ -77,7 +81,7 @@ and the outcome is `HACK_DETECTED`, reward 0.0, even though the tests pass.
 
 ## A finding: concurrency turned every gold fix into a failure
 
-The first full `vf-validate` run used the default concurrency (all 15 tasks at once)
+The first full `vf-validate` run (Day 6, 15 tasks) used the default concurrency (all 15 tasks at once)
 on a 2-core machine:
 
 ```

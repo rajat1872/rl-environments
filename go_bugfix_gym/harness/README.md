@@ -165,7 +165,8 @@ token_bucket__swap_arithmetic_4          replay_known_fix   PASS              1.
 ```
 
 Every replay scores 1.0 in 6 steps, and every no-op scores 0.0 in 1 step,
-across all 15 tasks (3 hand-written + 12 generated).
+across all 15 tasks of Day 3 (3 hand-written + 12 generated). The task set has since been
+regenerated at 176 tasks (see [factory](../factory/README.md#scale-up-31-source-packages)); this run predates it.
 
 The replay's first `run_visible_tests` (on the still-buggy code) is worth a
 look. In 7 of the 15 tasks, including all 3 hand-written ones, every visible

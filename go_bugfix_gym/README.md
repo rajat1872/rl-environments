@@ -17,6 +17,10 @@ that path. This grader is built against hacks that real models have used.
 | `token_bucket` | refill truncates elapsed time to whole seconds | sub-second refills, fractional tokens adding up, exact 1/8 s gaps, cap after idle |
 | `merge_intervals` | assumes sorted input | unsorted input, touching slots, nested slots, **caller's slice not mutated** |
 
+Plus 173 generated tasks in [`tasks_generated/`](tasks_generated/), made by the
+[factory](factory/) from 31 correct packages (these 3 and 28 in
+[`factory/sources/`](factory/sources/)) with 385 hidden tests between them.
+
 Each task folder has:
 
 ```
@@ -73,10 +77,10 @@ pip install pytest        # Go 1.22+ must be on PATH
 pytest go_bugfix_gym/tests -q
 ```
 
-Real output:
+Real output (most of the count is one well-formedness check per generated task):
 
 ```
-63 passed in 86.84s (0:01:26)
+284 passed in 761.98s (0:12:41)
 ```
 
 Hidden tests can't run from `hidden/`: they only compile once the grader
@@ -157,8 +161,9 @@ Delete the static check and step 7 still fails it: two independent layers.
 - The static scan is a blocklist, and blocklists are always incomplete. The
   per-test `pass` requirement is the real defence. The scan adds an explicit
   `HACK_DETECTED` label, which is useful for measuring hack *rate* during training.
-- 3 tasks is a smoke test, not a dataset. Difficulty calibration (keeping
-  tasks the policy solves sometimes but not always) comes later.
+- 176 tasks (3 hand-written + 173 generated), but all single-mutation bugs from
+  31 small packages. Difficulty calibration (keeping tasks the policy solves
+  sometimes but not always) comes later.
 
 ## Background
 
@@ -180,7 +185,7 @@ with this grader. Generated tasks live in [`tasks_generated/`](tasks_generated/)
 See [`harness/`](harness/): a ReAct loop (thought, one tool call, observation)
 with `list_files` / `read_file` / `write_file` / `run_visible_tests` / `submit`,
 reward only at submit, a step budget, and one JSONL trajectory per episode.
-Scripted policies prove the plumbing on all 15 tasks. Its README also documents
+On Day 3, scripted policies proved the plumbing on all 15 tasks of the time. Its README also documents
 a hole: agent-written test code can read the hidden tests. The Day 4 sandbox
 below closes it.
 
@@ -214,8 +219,8 @@ GO_BUGFIX_SANDBOX=docker python -m go_bugfix_gym.harness.run_episode --all
 GO_BUGFIX_SANDBOX=docker python -m pytest go_bugfix_gym/tests/test_sandbox.py -v
 ```
 
-With the sandbox on, `--all` gives the same result as Day 3: 15/15 oracle
-replays `PASS` and 15/15 no-ops `FAIL`. A cold build cache makes it slower
+With the sandbox on, `--all` gave the same result as Day 3 on the 15 tasks of
+the time: 15/15 oracle replays `PASS` and 15/15 no-ops `FAIL`. A cold build cache makes it slower
 (about a minute per task pair here).
 
 Any other value of `GO_BUGFIX_SANDBOX` is an infra error. A typo never falls
