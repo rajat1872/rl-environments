@@ -1,0 +1,165 @@
+From b8d566475ceb1a26b40e01608d03473de3a34d08 Mon Sep 17 00:00:00 2001
+From: Rajat Bector <174444739+rajat1872@users.noreply.github.com>
+Date: Tue, 22 Dec 2026 17:52:53 +0530
+Subject: [PATCH] forecasting_env: score only one submission when tool calls
+ run concurrently
+
+FastMCP runs sync tools on worker threads, so tool calls in one session
+can run concurrently. submit_forecast and analyze_history checked state
+without a lock, so concurrent submissions were all scored, and _finish
+gave the reward to every step whose was_done snapshot was False.
+
+- Guard the check-and-commit in both tools with a per-env lock
+- Reward only the accepted submit_forecast observation
+- Add test_concurrent_submissions_are_scored_once (fails before: 4 == 1)
+
+Refs #1843, #1844
+---
+ .../server/forecasting_environment.py         | 44 +++++++++++--------
+ tests/envs/test_forecasting_env.py            | 28 +++++++++++-
+ 2 files changed, 53 insertions(+), 19 deletions(-)
+
+diff --git a/envs/forecasting_env/server/forecasting_environment.py b/envs/forecasting_env/server/forecasting_environment.py
+index 97ce42f9..bb2163d9 100644
+--- a/envs/forecasting_env/server/forecasting_environment.py
++++ b/envs/forecasting_env/server/forecasting_environment.py
+@@ -9,6 +9,7 @@ from uuid import uuid4
+ import numpy as np
+ from fastmcp import FastMCP
+ from openenv.core.env_server.mcp_environment import MCPEnvironment
++from openenv.core.env_server.mcp_types import CallToolObservation
+ from openenv.core.env_server.types import Observation, State
+ from pydantic import StrictFloat
+ 
+@@ -131,6 +132,8 @@ class ForecastingEnvironment(MCPEnvironment):
+         self._reward = 0.0
+         self._done = False
+         self._state = State(episode_id=str(uuid4()), step_count=0)
++        # FastMCP runs tools on worker threads; one session can call them concurrently.
++        self._lock = threading.Lock()
+         mcp = FastMCP("forecasting_env")
+ 
+         @mcp.tool
+@@ -147,11 +150,12 @@ class ForecastingEnvironment(MCPEnvironment):
+         )
+         def analyze_history(kind: AnalysisKind) -> dict:
+             self._require_task()
+-            if self._done:
+-                raise ValueError("episode is over; no further analyses")
+-            if self._analyses_left <= 0:
+-                raise ValueError("invalid call: analysis budget exhausted")
+-            self._analyses_left -= 1
++            with self._lock:
++                if self._done:
++                    raise ValueError("episode is over; no further analyses")
++                if self._analyses_left <= 0:
++                    raise ValueError("invalid call: analysis budget exhausted")
++                self._analyses_left -= 1
+             return analyze(self._task.history, self._task.seasonal_periods, kind)
+ 
+         @mcp.tool
+@@ -161,10 +165,11 @@ class ForecastingEnvironment(MCPEnvironment):
+             Ends the episode. Reward is 1 - WQL(forecast) / WQL(seasonal naive), clipped to [-1, 1].
+             """
+             task = self._require_task()
+-            if self._done:
+-                raise ValueError("episode is over; forecast already submitted")
+-            q = validate_quantiles(quantiles, len(task.future), len(LEVELS))
+-            return self._score(q).model_dump()
++            with self._lock:
++                if self._done:
++                    raise ValueError("episode is over; forecast already submitted")
++                q = validate_quantiles(quantiles, len(task.future), len(LEVELS))
++                return self._score(q).model_dump()
+ 
+         super().__init__(mcp)
+         self.rubric = ForecastSkillRubric(LEVELS)
+@@ -208,22 +213,25 @@ class ForecastingEnvironment(MCPEnvironment):
+         self._state = State(episode_id=episode_id or str(uuid4()), step_count=0)
+         return Observation(reward=0.0, done=False, metadata=self._view())
+ 
+-    def _finish(self, observation, was_done):
++    def _finish(self, observation):
+         self._state.step_count += 1
+         observation.done = self._done
+-        observation.reward = self._reward if self._done and not was_done else 0.0
++        # Only the one accepted submission carries the reward.
++        ended_episode = (
++            isinstance(observation, CallToolObservation)
++            and observation.tool_name == "submit_forecast"
++            and observation.error is None
++        )
++        observation.reward = self._reward if ended_episode else 0.0
+         return observation
+ 
+     def step(self, action, timeout_s=None, **kwargs):
+-        was_done = self._done
+-        return self._finish(
+-            super().step(action, timeout_s=timeout_s, **kwargs), was_done
+-        )
++        return self._finish(super().step(action, timeout_s=timeout_s, **kwargs))
+ 
+     async def step_async(self, action, timeout_s=None, **kwargs):
+-        was_done = self._done
+-        result = await super().step_async(action, timeout_s=timeout_s, **kwargs)
+-        return self._finish(result, was_done)
++        return self._finish(
++            await super().step_async(action, timeout_s=timeout_s, **kwargs)
++        )
+ 
+     def _step_impl(self, action, timeout_s=None, **kwargs):
+         raise ValueError("Use MCP tools: get_task, analyze_history or submit_forecast")
+diff --git a/tests/envs/test_forecasting_env.py b/tests/envs/test_forecasting_env.py
+index 4e989acd..baee2616 100644
+--- a/tests/envs/test_forecasting_env.py
++++ b/tests/envs/test_forecasting_env.py
+@@ -1,3 +1,4 @@
++import asyncio
+ import json
+ import time
+ 
+@@ -13,8 +14,8 @@ from forecasting_env.server.forecasting_environment import (
+     ForecastingEnvironment,
+     MAX_ANALYSES,
+     PUBLIC_TRAIN_SECRET,
+-    SECRET_ENV_VAR,
+     resolve_secret,
++    SECRET_ENV_VAR,
+ )
+ from forecasting_env.server.generator import make_task, oracle_quantiles
+ from openenv.core.env_server.mcp_types import CallToolAction
+@@ -180,6 +181,31 @@ def test_second_submission_is_rejected_and_reward_emitted_once():
+         env.close()
+ 
+ 
++async def test_concurrent_submissions_are_scored_once(monkeypatch):
++    import forecasting_env.server.forecasting_environment as fe
++
++    validate = fe.validate_quantiles
++
++    def slow_validate(*args):  # widen the window between the check and the score
++        time.sleep(0.01)
++        return validate(*args)
++
++    monkeypatch.setattr(fe, "validate_quantiles", slow_validate)
++    env = make_env()
++    try:
++        view = env.reset(seed=8).metadata
++        action = CallToolAction(
++            tool_name="submit_forecast",
++            arguments={"quantiles": naive(view).tolist()},
++        )
++        results = await asyncio.gather(*(env.step_async(action) for _ in range(4)))
++        assert sum(result.error is None for result in results) == 1
++        assert [result.reward for result in results if result.error] == [0.0] * 3
++        assert all(result.done for result in results)
++    finally:
++        env.close()
++
++
+ def test_analysis_budget_is_enforced_and_gives_no_reward():
+     env = make_env()
+     try:
+-- 
+2.43.0
+
