@@ -39,6 +39,7 @@ GYM_ROOT = Path(__file__).resolve().parent.parent
 HAND_WRITTEN_TASKS = GYM_ROOT / "tasks"
 GENERATED_TASKS = GYM_ROOT / "tasks_generated"
 MUTATE_TOOL_SOURCE = Path(__file__).resolve().parent / "mutate"
+FACTORY_SOURCES = Path(__file__).resolve().parent / "sources"  # correct packages that are not tasks
 
 MUTANT_TIMEOUT_SECONDS = 20
 MAX_BREADTH = 0.6  # reject if more than 60% of tests fail
@@ -85,22 +86,31 @@ def load_oracle(task_dir: Path):
 
 
 def source_packages(work_root: Path) -> list[SourcePackage]:
-    """Correct packages = each hand-written task's workspace with its oracle fix applied."""
+    """Correct packages = each hand-written task's workspace with its oracle fix applied,
+    plus the already-correct packages in factory/sources/ (same workspace/ + hidden/ layout)."""
     packages = []
     for task_dir in sorted(path for path in HAND_WRITTEN_TASKS.iterdir() if (path / "task.json").exists()):
         correct_dir = work_root / "sources" / task_dir.name
         shutil.copytree(task_dir / "workspace", correct_dir)
         load_oracle(task_dir).apply(correct_dir)
-        non_test_files = [p.name for p in correct_dir.glob("*.go") if not p.name.endswith("_test.go")]
-        assert len(non_test_files) == 1, f"{task_dir.name}: expected one source file, got {non_test_files}"
-        packages.append(SourcePackage(
-            name=task_dir.name,
-            correct_dir=correct_dir,
-            target_file=non_test_files[0],
-            visible_tests=sorted(p.name for p in correct_dir.glob("*_test.go")),
-            hidden_tests={p.name: p.read_text() for p in (task_dir / "hidden").glob("*_test.go")},
-        ))
+        packages.append(_source_package(task_dir.name, correct_dir, task_dir / "hidden"))
+    for source_dir in sorted(path for path in FACTORY_SOURCES.iterdir() if (path / "workspace").is_dir()):
+        correct_dir = work_root / "sources" / source_dir.name
+        shutil.copytree(source_dir / "workspace", correct_dir)
+        packages.append(_source_package(source_dir.name, correct_dir, source_dir / "hidden"))
     return packages
+
+
+def _source_package(name: str, correct_dir: Path, hidden_dir: Path) -> SourcePackage:
+    non_test_files = [p.name for p in correct_dir.glob("*.go") if not p.name.endswith("_test.go")]
+    assert len(non_test_files) == 1, f"{name}: expected one source file, got {non_test_files}"
+    return SourcePackage(
+        name=name,
+        correct_dir=correct_dir,
+        target_file=non_test_files[0],
+        visible_tests=sorted(p.name for p in correct_dir.glob("*_test.go")),
+        hidden_tests={p.name: p.read_text() for p in hidden_dir.glob("*_test.go")},
+    )
 
 
 def run_all_tests(package_dir: Path, hidden_tests: dict[str, str], work_root: Path):
