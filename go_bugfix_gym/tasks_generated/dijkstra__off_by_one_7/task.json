@@ -1,0 +1,34 @@
+{
+  "task_id": "dijkstra__off_by_one_7",
+  "instruction": "A bug report against path.go: these behaviours are broken: edges are one way; unknown start; unreachable returns minus one. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "path_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestHiddenEdgesAreOneWay",
+    "TestHiddenUnknownStart",
+    "TestHiddenUnreachableReturnsMinusOne"
+  ],
+  "pass_to_pass": [
+    "TestDirectEdge",
+    "TestHiddenCheaperIndirectRouteWins",
+    "TestHiddenCyclesDoNotLoop",
+    "TestHiddenEqualCostTieGoesToSmallerName",
+    "TestHiddenLaterImprovementUpdatesPath",
+    "TestHiddenMoreHopsButCheaper",
+    "TestHiddenParallelEdgesTakeCheapest",
+    "TestHiddenStartIsGoal",
+    "TestHiddenZeroCostEdge",
+    "TestTwoHops"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "dijkstra",
+    "operator": "off_by_one",
+    "site_id": 7,
+    "line": 32,
+    "original": "1",
+    "replacement": "2"
+  }
+}

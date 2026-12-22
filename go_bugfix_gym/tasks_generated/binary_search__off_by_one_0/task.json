@@ -1,0 +1,38 @@
+{
+  "task_id": "binary_search__off_by_one_0",
+  "instruction": "A bug report against search.go: these behaviours are broken: contains first and last; lower bound before all; lower bound empty. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "search_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestHiddenContainsFirstAndLast",
+    "TestHiddenLowerBoundBeforeAll",
+    "TestHiddenLowerBoundEmpty"
+  ],
+  "pass_to_pass": [
+    "TestContainsPresent",
+    "TestHiddenContainsAbsentBetween",
+    "TestHiddenContainsPastEnd",
+    "TestHiddenCountInRangeInclusive",
+    "TestHiddenCountInRangeReversedIsZero",
+    "TestHiddenInsertDoesNotMutateInput",
+    "TestHiddenInsertKeepsOrder",
+    "TestHiddenLowerBoundAfterAll",
+    "TestHiddenLowerBoundFirstDuplicate",
+    "TestHiddenLowerBoundMissingValue",
+    "TestHiddenUpperBoundBeforeAll",
+    "TestHiddenUpperBoundLastElement",
+    "TestHiddenUpperBoundPastDuplicates",
+    "TestLowerBoundMiddle"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "binary_search",
+    "operator": "off_by_one",
+    "site_id": 0,
+    "line": 6,
+    "original": "0",
+    "replacement": "1"
+  }
+}

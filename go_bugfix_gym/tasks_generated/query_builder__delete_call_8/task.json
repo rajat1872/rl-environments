@@ -1,0 +1,38 @@
+{
+  "task_id": "query_builder__delete_call_8",
+  "instruction": "A bug report against query.go: these behaviours are broken: encode single pair; decode round trip; keys sorted; repeated key keeps order; reserved escaped; space is percent20; unreserved untouched. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "query_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestEncodeSinglePair",
+    "TestHiddenDecodeRoundTrip",
+    "TestHiddenKeysSorted",
+    "TestHiddenRepeatedKeyKeepsOrder",
+    "TestHiddenReservedEscaped",
+    "TestHiddenSpaceIsPercent20",
+    "TestHiddenUnreservedUntouched"
+  ],
+  "pass_to_pass": [
+    "TestDecodeSinglePair",
+    "TestHiddenDecodeBadHexErrors",
+    "TestHiddenDecodeEmptyQuery",
+    "TestHiddenDecodeEscapeAtEnd",
+    "TestHiddenDecodeKeyWithoutValue",
+    "TestHiddenDecodePlusIsLiteral",
+    "TestHiddenDecodeTruncatedEscapeErrors",
+    "TestHiddenEmptyMapEncodesEmpty",
+    "TestHiddenLowByteHasTwoDigits",
+    "TestHiddenUTF8BytesEscapedUppercase"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "query_builder",
+    "operator": "delete_call",
+    "site_id": 8,
+    "line": 33,
+    "original": "call statement",
+    "replacement": "(deleted)"
+  }
+}

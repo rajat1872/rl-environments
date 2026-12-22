@@ -1,0 +1,38 @@
+{
+  "task_id": "glob_match__flip_comparison_7",
+  "instruction": "A bug report against glob.go: these behaviours are broken: escaped star is not wildcard; multiple stars; name longer than pattern; pattern longer than name; question does not match nothing; question does not match two; star backtracks; star in middle; star suffix. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "glob_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestHiddenEscapedStarIsNotWildcard",
+    "TestHiddenMultipleStars",
+    "TestHiddenNameLongerThanPattern",
+    "TestHiddenPatternLongerThanName",
+    "TestHiddenQuestionDoesNotMatchNothing",
+    "TestHiddenQuestionDoesNotMatchTwo",
+    "TestHiddenStarBacktracks",
+    "TestHiddenStarInMiddle",
+    "TestStarSuffix"
+  ],
+  "pass_to_pass": [
+    "TestHiddenCaseSensitive",
+    "TestHiddenEmptyPatternMatchesOnlyEmpty",
+    "TestHiddenEscapedStarIsLiteral",
+    "TestHiddenMultipleStarsNoMatch",
+    "TestHiddenQuestionNeedsExactlyOne",
+    "TestHiddenStarAloneMatchesEmptyName",
+    "TestHiddenStarMatchesEmpty",
+    "TestLiteralMatch"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "glob_match",
+    "operator": "flip_comparison",
+    "site_id": 7,
+    "line": 13,
+    "original": "==",
+    "replacement": "!="
+  }
+}

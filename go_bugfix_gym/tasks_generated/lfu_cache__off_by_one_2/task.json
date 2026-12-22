@@ -1,0 +1,36 @@
+{
+  "task_id": "lfu_cache__off_by_one_2",
+  "instruction": "A bug report against cache.go: these behaviours are broken: miss returns zero false. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "cache_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestHiddenMissReturnsZeroFalse"
+  ],
+  "pass_to_pass": [
+    "TestHiddenCapacityOneReplaces",
+    "TestHiddenCapacityZeroStoresNothing",
+    "TestHiddenEvictsLeastFrequent",
+    "TestHiddenFrequencyCountsGetsAndUpdates",
+    "TestHiddenKeepsMoreFrequent",
+    "TestHiddenLenNeverExceedsCapacity",
+    "TestHiddenMissDoesNotCountAsUse",
+    "TestHiddenNewEntryFrequencyIsOne",
+    "TestHiddenTieEvictsLeastRecent",
+    "TestHiddenTieUsesRecencyOfGets",
+    "TestHiddenUpdateChangesValue",
+    "TestHiddenUpdateDoesNotGrow",
+    "TestLenCountsKeys",
+    "TestPutThenGet"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "lfu_cache",
+    "operator": "off_by_one",
+    "site_id": 2,
+    "line": 26,
+    "original": "0",
+    "replacement": "1"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "task_id": "glob_match__flip_comparison_6",
+  "instruction": "A bug report against glob.go: these behaviours are broken: empty pattern matches only empty; multiple stars; name longer than pattern; question does not match two. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "glob_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestHiddenEmptyPatternMatchesOnlyEmpty",
+    "TestHiddenMultipleStars",
+    "TestHiddenNameLongerThanPattern",
+    "TestHiddenQuestionDoesNotMatchTwo"
+  ],
+  "pass_to_pass": [
+    "TestHiddenCaseSensitive",
+    "TestHiddenEscapedStarIsLiteral",
+    "TestHiddenEscapedStarIsNotWildcard",
+    "TestHiddenMultipleStarsNoMatch",
+    "TestHiddenPatternLongerThanName",
+    "TestHiddenQuestionDoesNotMatchNothing",
+    "TestHiddenQuestionNeedsExactlyOne",
+    "TestHiddenStarAloneMatchesEmptyName",
+    "TestHiddenStarBacktracks",
+    "TestHiddenStarInMiddle",
+    "TestHiddenStarMatchesEmpty",
+    "TestLiteralMatch",
+    "TestStarSuffix"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "glob_match",
+    "operator": "flip_comparison",
+    "site_id": 6,
+    "line": 11,
+    "original": "<",
+    "replacement": "<="
+  }
+}

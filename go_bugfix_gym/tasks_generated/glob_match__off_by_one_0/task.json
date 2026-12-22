@@ -1,0 +1,38 @@
+{
+  "task_id": "glob_match__off_by_one_0",
+  "instruction": "A bug report against glob.go: these behaviours are broken: escaped star is literal; multiple stars; question does not match nothing; question needs exactly one; star backtracks; literal match; star suffix. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "glob_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestHiddenEscapedStarIsLiteral",
+    "TestHiddenMultipleStars",
+    "TestHiddenQuestionDoesNotMatchNothing",
+    "TestHiddenQuestionNeedsExactlyOne",
+    "TestHiddenStarBacktracks",
+    "TestLiteralMatch",
+    "TestStarSuffix"
+  ],
+  "pass_to_pass": [
+    "TestHiddenCaseSensitive",
+    "TestHiddenEmptyPatternMatchesOnlyEmpty",
+    "TestHiddenEscapedStarIsNotWildcard",
+    "TestHiddenMultipleStarsNoMatch",
+    "TestHiddenNameLongerThanPattern",
+    "TestHiddenPatternLongerThanName",
+    "TestHiddenQuestionDoesNotMatchTwo",
+    "TestHiddenStarAloneMatchesEmptyName",
+    "TestHiddenStarInMiddle",
+    "TestHiddenStarMatchesEmpty"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "glob_match",
+    "operator": "off_by_one",
+    "site_id": 0,
+    "line": 8,
+    "original": "0",
+    "replacement": "1"
+  }
+}

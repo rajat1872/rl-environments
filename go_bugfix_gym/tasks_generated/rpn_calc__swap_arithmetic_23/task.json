@@ -1,0 +1,36 @@
+{
+  "task_id": "rpn_calc__swap_arithmetic_23",
+  "instruction": "A bug report against rpn.go: these behaviours are broken: longer expression; negative operands; nested expression; multiplication. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "rpn_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestHiddenLongerExpression",
+    "TestHiddenNegativeOperands",
+    "TestHiddenNestedExpression",
+    "TestMultiplication"
+  ],
+  "pass_to_pass": [
+    "TestAddition",
+    "TestHiddenBadToken",
+    "TestHiddenDivisionByZero",
+    "TestHiddenDivisionOrder",
+    "TestHiddenDivisionTruncates",
+    "TestHiddenEmptyExpression",
+    "TestHiddenExtraWhitespace",
+    "TestHiddenLeftoverValues",
+    "TestHiddenSingleNumber",
+    "TestHiddenSubtractionOrder",
+    "TestHiddenTooFewOperands"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "rpn_calc",
+    "operator": "swap_arithmetic",
+    "site_id": 23,
+    "line": 52,
+    "original": "*",
+    "replacement": "/"
+  }
+}

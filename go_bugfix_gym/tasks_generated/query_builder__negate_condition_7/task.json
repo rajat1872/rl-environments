@@ -1,0 +1,38 @@
+{
+  "task_id": "query_builder__negate_condition_7",
+  "instruction": "A bug report against query.go: these behaviours are broken: encode single pair; decode round trip; keys sorted; low byte has two digits; repeated key keeps order; reserved escaped; space is percent20; u t f8 bytes escaped uppercase; unreserved untouched. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "query_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestEncodeSinglePair",
+    "TestHiddenDecodeRoundTrip",
+    "TestHiddenKeysSorted",
+    "TestHiddenLowByteHasTwoDigits",
+    "TestHiddenRepeatedKeyKeepsOrder",
+    "TestHiddenReservedEscaped",
+    "TestHiddenSpaceIsPercent20",
+    "TestHiddenUTF8BytesEscapedUppercase",
+    "TestHiddenUnreservedUntouched"
+  ],
+  "pass_to_pass": [
+    "TestDecodeSinglePair",
+    "TestHiddenDecodeBadHexErrors",
+    "TestHiddenDecodeEmptyQuery",
+    "TestHiddenDecodeEscapeAtEnd",
+    "TestHiddenDecodeKeyWithoutValue",
+    "TestHiddenDecodePlusIsLiteral",
+    "TestHiddenDecodeTruncatedEscapeErrors",
+    "TestHiddenEmptyMapEncodesEmpty"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "query_builder",
+    "operator": "negate_condition",
+    "site_id": 7,
+    "line": 32,
+    "original": "if cond",
+    "replacement": "if !(cond)"
+  }
+}

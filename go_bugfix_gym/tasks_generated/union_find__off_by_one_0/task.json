@@ -1,0 +1,35 @@
+{
+  "task_id": "union_find__off_by_one_0",
+  "instruction": "A bug report against sets.go: these behaviours are broken: size of merged groups; size of singleton. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "sets_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestHiddenSizeOfMergedGroups",
+    "TestHiddenSizeOfSingleton"
+  ],
+  "pass_to_pass": [
+    "TestHiddenComponentsDecrementOnUnion",
+    "TestHiddenComponentsUnchangedOnRepeat",
+    "TestHiddenConnectedIsTransitive",
+    "TestHiddenFindIsSelfInitially",
+    "TestHiddenInitiallyDisconnected",
+    "TestHiddenLongChainFindsOneRoot",
+    "TestHiddenSeparateGroupsStaySeparate",
+    "TestHiddenSmallerJoinsLarger",
+    "TestHiddenUnionNewPairReturnsTrue",
+    "TestHiddenUnionSameSetReturnsFalse",
+    "TestNewStartsWithEachAlone",
+    "TestUnionConnects"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "union_find",
+    "operator": "off_by_one",
+    "site_id": 0,
+    "line": 16,
+    "original": "1",
+    "replacement": "2"
+  }
+}

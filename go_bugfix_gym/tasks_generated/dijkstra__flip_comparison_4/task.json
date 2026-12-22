@@ -1,0 +1,34 @@
+{
+  "task_id": "dijkstra__flip_comparison_4",
+  "instruction": "A bug report against path.go: these behaviours are broken: equal cost tie goes to smaller name. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "path_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestHiddenEqualCostTieGoesToSmallerName"
+  ],
+  "pass_to_pass": [
+    "TestDirectEdge",
+    "TestHiddenCheaperIndirectRouteWins",
+    "TestHiddenCyclesDoNotLoop",
+    "TestHiddenEdgesAreOneWay",
+    "TestHiddenLaterImprovementUpdatesPath",
+    "TestHiddenMoreHopsButCheaper",
+    "TestHiddenParallelEdgesTakeCheapest",
+    "TestHiddenStartIsGoal",
+    "TestHiddenUnknownStart",
+    "TestHiddenUnreachableReturnsMinusOne",
+    "TestHiddenZeroCostEdge",
+    "TestTwoHops"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "dijkstra",
+    "operator": "flip_comparison",
+    "site_id": 4,
+    "line": 27,
+    "original": "==",
+    "replacement": "!="
+  }
+}

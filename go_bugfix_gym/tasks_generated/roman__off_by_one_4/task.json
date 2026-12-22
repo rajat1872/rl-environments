@@ -1,0 +1,38 @@
+{
+  "task_id": "roman__off_by_one_4",
+  "instruction": "A bug report against roman.go: these behaviours are broken: round trip all. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "roman_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestHiddenRoundTripAll"
+  ],
+  "pass_to_pass": [
+    "TestFromRomanSix",
+    "TestHiddenFortyIsXL",
+    "TestHiddenFourHundredIsCD",
+    "TestHiddenFourIsIV",
+    "TestHiddenFourThousandOutOfRange",
+    "TestHiddenLargestNumber",
+    "TestHiddenNineHundredIsCM",
+    "TestHiddenNineIsIX",
+    "TestHiddenNinetyIsXC",
+    "TestHiddenParseSubtractivePairs",
+    "TestHiddenRejectsEmpty",
+    "TestHiddenRejectsFourInARow",
+    "TestHiddenRejectsLowercase",
+    "TestHiddenRejectsNonCanonicalSubtraction",
+    "TestHiddenZeroOutOfRange",
+    "TestToRomanThree"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "roman",
+    "operator": "off_by_one",
+    "site_id": 4,
+    "line": 20,
+    "original": "100",
+    "replacement": "101"
+  }
+}

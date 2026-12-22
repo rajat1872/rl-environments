@@ -1,0 +1,36 @@
+{
+  "task_id": "retry_backoff__off_by_one_0",
+  "instruction": "A bug report against retry.go: these behaviours are broken: delay below cap unchanged; delay capped at max; multiplier three; waits grow by multiplier; zero max means no cap. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "retry_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestHiddenDelayBelowCapUnchanged",
+    "TestHiddenDelayCappedAtMax",
+    "TestHiddenMultiplierThree",
+    "TestHiddenWaitsGrowByMultiplier",
+    "TestHiddenZeroMaxMeansNoCap"
+  ],
+  "pass_to_pass": [
+    "TestFirstRetryWaitsBaseDelay",
+    "TestHiddenBaseAboveCapIsCapped",
+    "TestHiddenFirstTrySuccessNeverSleeps",
+    "TestHiddenGivesUpAfterAttempts",
+    "TestHiddenNoSleepAfterLastAttempt",
+    "TestHiddenOperationSeesAttemptNumber",
+    "TestHiddenPermanentErrorStopsImmediately",
+    "TestHiddenWrappedPermanentErrorStops",
+    "TestHiddenZeroAttemptsStillTriesOnce",
+    "TestSucceedsAfterOneFailure"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "retry_backoff",
+    "operator": "off_by_one",
+    "site_id": 0,
+    "line": 23,
+    "original": "1",
+    "replacement": "2"
+  }
+}

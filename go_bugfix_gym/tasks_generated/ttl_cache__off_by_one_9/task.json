@@ -1,0 +1,36 @@
+{
+  "task_id": "ttl_cache__off_by_one_9",
+  "instruction": "A bug report against cache.go: these behaviours are broken: len skips expired; overwrite replaces value. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "cache_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestHiddenLenSkipsExpired",
+    "TestHiddenOverwriteReplacesValue"
+  ],
+  "pass_to_pass": [
+    "TestExpiresLongAfterTTL",
+    "TestHiddenDeleteExpiredReturnsFalse",
+    "TestHiddenDeleteRemovesLiveEntry",
+    "TestHiddenExpiresExactlyAtTTL",
+    "TestHiddenLiveJustBeforeExpiry",
+    "TestHiddenMissingKey",
+    "TestHiddenPurgeRemovesOnlyExpired",
+    "TestHiddenPurgeReturnsCount",
+    "TestHiddenSetRefreshesExpiry",
+    "TestHiddenTTLExpiredIsZero",
+    "TestHiddenTTLMissingIsZero",
+    "TestHiddenTTLRemaining",
+    "TestSetThenGet"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "ttl_cache",
+    "operator": "off_by_one",
+    "site_id": 9,
+    "line": 60,
+    "original": "0",
+    "replacement": "1"
+  }
+}

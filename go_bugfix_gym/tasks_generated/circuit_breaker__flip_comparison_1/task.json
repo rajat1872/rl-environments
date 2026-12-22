@@ -1,0 +1,35 @@
+{
+  "task_id": "circuit_breaker__flip_comparison_1",
+  "instruction": "A bug report against breaker.go: these behaviours are broken: half open exactly at cooldown. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "breaker_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestHiddenHalfOpenExactlyAtCooldown"
+  ],
+  "pass_to_pass": [
+    "TestClosedAllowsCalls",
+    "TestHiddenHalfOpenAllowsOnlyOneTrial",
+    "TestHiddenOpensExactlyAtThreshold",
+    "TestHiddenReopenStartsNewCooldown",
+    "TestHiddenStartsClosed",
+    "TestHiddenStateStrings",
+    "TestHiddenStaysClosedBelowThreshold",
+    "TestHiddenStillOpenJustBeforeCooldown",
+    "TestHiddenSuccessResetsFailureCount",
+    "TestHiddenThresholdOneOpensOnFirstFailure",
+    "TestHiddenTrialFailureReopensImmediately",
+    "TestHiddenTrialSuccessCloses",
+    "TestOpensAfterRepeatedFailures"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "circuit_breaker",
+    "operator": "flip_comparison",
+    "site_id": 1,
+    "line": 43,
+    "original": ">=",
+    "replacement": ">"
+  }
+}

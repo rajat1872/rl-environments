@@ -1,0 +1,35 @@
+{
+  "task_id": "union_find__negate_condition_5",
+  "instruction": "A bug report against sets.go: these behaviours are broken: smaller joins larger. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "sets_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestHiddenSmallerJoinsLarger"
+  ],
+  "pass_to_pass": [
+    "TestHiddenComponentsDecrementOnUnion",
+    "TestHiddenComponentsUnchangedOnRepeat",
+    "TestHiddenConnectedIsTransitive",
+    "TestHiddenFindIsSelfInitially",
+    "TestHiddenInitiallyDisconnected",
+    "TestHiddenLongChainFindsOneRoot",
+    "TestHiddenSeparateGroupsStaySeparate",
+    "TestHiddenSizeOfMergedGroups",
+    "TestHiddenSizeOfSingleton",
+    "TestHiddenUnionNewPairReturnsTrue",
+    "TestHiddenUnionSameSetReturnsFalse",
+    "TestNewStartsWithEachAlone",
+    "TestUnionConnects"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "union_find",
+    "operator": "negate_condition",
+    "site_id": 5,
+    "line": 41,
+    "original": "if cond",
+    "replacement": "if !(cond)"
+  }
+}

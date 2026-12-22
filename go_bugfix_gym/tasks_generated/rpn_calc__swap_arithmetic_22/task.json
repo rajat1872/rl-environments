@@ -1,0 +1,36 @@
+{
+  "task_id": "rpn_calc__swap_arithmetic_22",
+  "instruction": "A bug report against rpn.go: these behaviours are broken: longer expression; subtraction order. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "rpn_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestHiddenLongerExpression",
+    "TestHiddenSubtractionOrder"
+  ],
+  "pass_to_pass": [
+    "TestAddition",
+    "TestHiddenBadToken",
+    "TestHiddenDivisionByZero",
+    "TestHiddenDivisionOrder",
+    "TestHiddenDivisionTruncates",
+    "TestHiddenEmptyExpression",
+    "TestHiddenExtraWhitespace",
+    "TestHiddenLeftoverValues",
+    "TestHiddenNegativeOperands",
+    "TestHiddenNestedExpression",
+    "TestHiddenSingleNumber",
+    "TestHiddenTooFewOperands",
+    "TestMultiplication"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "rpn_calc",
+    "operator": "swap_arithmetic",
+    "site_id": 22,
+    "line": 50,
+    "original": "-",
+    "replacement": "+"
+  }
+}

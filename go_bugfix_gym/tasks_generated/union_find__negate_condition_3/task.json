@@ -1,0 +1,35 @@
+{
+  "task_id": "union_find__negate_condition_3",
+  "instruction": "A bug report against sets.go: these behaviours are broken: components decrement on union; components unchanged on repeat; connected is transitive; long chain finds one root; size of merged groups; smaller joins larger; union new pair returns true; union connects. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "sets_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestHiddenComponentsDecrementOnUnion",
+    "TestHiddenComponentsUnchangedOnRepeat",
+    "TestHiddenConnectedIsTransitive",
+    "TestHiddenLongChainFindsOneRoot",
+    "TestHiddenSizeOfMergedGroups",
+    "TestHiddenSmallerJoinsLarger",
+    "TestHiddenUnionNewPairReturnsTrue",
+    "TestUnionConnects"
+  ],
+  "pass_to_pass": [
+    "TestHiddenFindIsSelfInitially",
+    "TestHiddenInitiallyDisconnected",
+    "TestHiddenSeparateGroupsStaySeparate",
+    "TestHiddenSizeOfSingleton",
+    "TestHiddenUnionSameSetReturnsFalse",
+    "TestNewStartsWithEachAlone"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "union_find",
+    "operator": "negate_condition",
+    "site_id": 3,
+    "line": 38,
+    "original": "if cond",
+    "replacement": "if !(cond)"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "task_id": "bitset__off_by_one_6",
+  "instruction": "A bug report against bitset.go: these behaviours are broken: bits ascending; count across words. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "bitset_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestHiddenBitsAscending",
+    "TestHiddenCountAcrossWords"
+  ],
+  "pass_to_pass": [
+    "TestAddThenHas",
+    "TestCountSmallSet",
+    "TestHiddenAddGrowsPastInitialSize",
+    "TestHiddenAddTwiceCountsOnce",
+    "TestHiddenEmptyHasNothing",
+    "TestHiddenHasBeyondSizeIsFalse",
+    "TestHiddenIntersectKeepsCommonOnly",
+    "TestHiddenNegativeBitIgnored",
+    "TestHiddenRemoveClearsOnlyThatBit",
+    "TestHiddenRemoveOutOfRangeIsNoop",
+    "TestHiddenUnionDifferentLengths",
+    "TestHiddenUnionLeavesInputsAlone",
+    "TestHiddenWordBoundaryBits"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "bitset",
+    "operator": "off_by_one",
+    "site_id": 6,
+    "line": 18,
+    "original": "0",
+    "replacement": "1"
+  }
+}

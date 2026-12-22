@@ -11,6 +11,7 @@
     "TestHiddenFractionalTokensAccumulate"
   ],
   "pass_to_pass": [
+    "TestHiddenEighthSecondGaps",
     "TestHiddenSubSecondRefill",
     "TestRefillAfterWholeSeconds"
   ],

@@ -1,0 +1,35 @@
+{
+  "task_id": "ring_buffer__off_by_one_3",
+  "instruction": "A bug report against ring.go: these behaviours are broken: zero capacity clamped to one. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "ring_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestHiddenZeroCapacityClampedToOne"
+  ],
+  "pass_to_pass": [
+    "TestHiddenCapReportsCapacity",
+    "TestHiddenCapacityOneKeepsNewest",
+    "TestHiddenIsFullAtCapacity",
+    "TestHiddenItemsOldestFirstAfterWrap",
+    "TestHiddenLenStaysAtCapacityWhenOverwriting",
+    "TestHiddenOverwritesOldestWhenFull",
+    "TestHiddenPeekDoesNotRemove",
+    "TestHiddenPeekEmptyReturnsFalse",
+    "TestHiddenPeekReturnsOldest",
+    "TestHiddenPopAfterWrapKeepsOrder",
+    "TestHiddenPopEmptyReturnsFalse",
+    "TestLenCountsItems",
+    "TestPushThenPopIsFIFO"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "ring_buffer",
+    "operator": "off_by_one",
+    "site_id": 3,
+    "line": 14,
+    "original": "1",
+    "replacement": "2"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "task_id": "circuit_breaker__negate_condition_3",
+  "instruction": "A bug report against breaker.go: these behaviours are broken: stays closed below threshold; success resets failure count; trial failure reopens immediately. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "breaker_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestHiddenStaysClosedBelowThreshold",
+    "TestHiddenSuccessResetsFailureCount",
+    "TestHiddenTrialFailureReopensImmediately"
+  ],
+  "pass_to_pass": [
+    "TestClosedAllowsCalls",
+    "TestHiddenHalfOpenAllowsOnlyOneTrial",
+    "TestHiddenHalfOpenExactlyAtCooldown",
+    "TestHiddenOpensExactlyAtThreshold",
+    "TestHiddenReopenStartsNewCooldown",
+    "TestHiddenStartsClosed",
+    "TestHiddenStateStrings",
+    "TestHiddenStillOpenJustBeforeCooldown",
+    "TestHiddenThresholdOneOpensOnFirstFailure",
+    "TestHiddenTrialSuccessCloses",
+    "TestOpensAfterRepeatedFailures"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "circuit_breaker",
+    "operator": "negate_condition",
+    "site_id": 3,
+    "line": 62,
+    "original": "if cond",
+    "replacement": "if !(cond)"
+  }
+}

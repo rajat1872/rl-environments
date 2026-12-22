@@ -1,0 +1,36 @@
+{
+  "task_id": "ledger__delete_call_10",
+  "instruction": "A bug report against ledger.go: these behaviours are broken: transfer keeps total; transfer moves money. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "ledger_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestHiddenTransferKeepsTotal",
+    "TestHiddenTransferMovesMoney"
+  ],
+  "pass_to_pass": [
+    "TestDepositRaisesBalance",
+    "TestHiddenBalanceUnknownErrors",
+    "TestHiddenDepositZeroRejected",
+    "TestHiddenHistoryInOrderWithSigns",
+    "TestHiddenNegativeWithdrawRejected",
+    "TestHiddenOpenTwiceKeepsBalance",
+    "TestHiddenOverdraftRejectedAndUnchanged",
+    "TestHiddenTransferInsufficientChangesNothing",
+    "TestHiddenTransferToSelfRejected",
+    "TestHiddenTransferToUnknownChangesNothing",
+    "TestHiddenUnknownAccountDeposit",
+    "TestHiddenWithdrawExactBalanceAllowed",
+    "TestWithdrawLowersBalance"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "ledger",
+    "operator": "delete_call",
+    "site_id": 10,
+    "line": 67,
+    "original": "call statement",
+    "replacement": "(deleted)"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "task_id": "dijkstra__off_by_one_14",
+  "instruction": "A bug report against path.go: these behaviours are broken: direct edge; cheaper indirect route wins; equal cost tie goes to smaller name; later improvement updates path; more hops but cheaper. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "path_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestDirectEdge",
+    "TestHiddenCheaperIndirectRouteWins",
+    "TestHiddenEqualCostTieGoesToSmallerName",
+    "TestHiddenLaterImprovementUpdatesPath",
+    "TestHiddenMoreHopsButCheaper"
+  ],
+  "pass_to_pass": [
+    "TestHiddenCyclesDoNotLoop",
+    "TestHiddenEdgesAreOneWay",
+    "TestHiddenParallelEdgesTakeCheapest",
+    "TestHiddenStartIsGoal",
+    "TestHiddenUnknownStart",
+    "TestHiddenUnreachableReturnsMinusOne",
+    "TestHiddenZeroCostEdge",
+    "TestTwoHops"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "dijkstra",
+    "operator": "off_by_one",
+    "site_id": 14,
+    "line": 51,
+    "original": "0",
+    "replacement": "1"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "task_id": "query_builder__delete_call_6",
+  "instruction": "A bug report against query.go: these behaviours are broken: decode round trip; low byte has two digits; reserved escaped; space is percent20; u t f8 bytes escaped uppercase. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "query_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestHiddenDecodeRoundTrip",
+    "TestHiddenLowByteHasTwoDigits",
+    "TestHiddenReservedEscaped",
+    "TestHiddenSpaceIsPercent20",
+    "TestHiddenUTF8BytesEscapedUppercase"
+  ],
+  "pass_to_pass": [
+    "TestDecodeSinglePair",
+    "TestEncodeSinglePair",
+    "TestHiddenDecodeBadHexErrors",
+    "TestHiddenDecodeEmptyQuery",
+    "TestHiddenDecodeEscapeAtEnd",
+    "TestHiddenDecodeKeyWithoutValue",
+    "TestHiddenDecodePlusIsLiteral",
+    "TestHiddenDecodeTruncatedEscapeErrors",
+    "TestHiddenEmptyMapEncodesEmpty",
+    "TestHiddenKeysSorted",
+    "TestHiddenRepeatedKeyKeepsOrder",
+    "TestHiddenUnreservedUntouched"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "query_builder",
+    "operator": "delete_call",
+    "site_id": 6,
+    "line": 36,
+    "original": "call statement",
+    "replacement": "(deleted)"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "task_id": "matrix__off_by_one_0",
+  "instruction": "A bug report against matrix.go: these behaviours are broken: identity diagonal; multiply by identity; power fibonacci; power odd exponent. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "matrix_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestHiddenIdentityDiagonal",
+    "TestHiddenMultiplyByIdentity",
+    "TestHiddenPowerFibonacci",
+    "TestHiddenPowerOddExponent"
+  ],
+  "pass_to_pass": [
+    "TestAddSquare",
+    "TestHiddenAddRowCountMismatch",
+    "TestHiddenAddShapeMismatch",
+    "TestHiddenMultiplyEmptyErrors",
+    "TestHiddenMultiplyNegatives",
+    "TestHiddenMultiplyRectangular",
+    "TestHiddenMultiplyRowByColumn",
+    "TestHiddenMultiplyShapeMismatch",
+    "TestHiddenPowerRejectsBadInput",
+    "TestHiddenPowerZeroIsIdentity",
+    "TestHiddenTransposeEmpty",
+    "TestHiddenTransposeRectangular",
+    "TestMultiplySquare"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "matrix",
+    "operator": "off_by_one",
+    "site_id": 0,
+    "line": 14,
+    "original": "1",
+    "replacement": "2"
+  }
+}

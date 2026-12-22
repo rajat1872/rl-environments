@@ -1,0 +1,37 @@
+{
+  "task_id": "trie__flip_comparison_9",
+  "instruction": "A bug report against trie.go: these behaviours are broken: delete longer keeps shorter; delete shorter keeps longer; delete updates prefix count. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "trie_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestHiddenDeleteLongerKeepsShorter",
+    "TestHiddenDeleteShorterKeepsLonger",
+    "TestHiddenDeleteUpdatesPrefixCount"
+  ],
+  "pass_to_pass": [
+    "TestHiddenCountPrefixCountsWords",
+    "TestHiddenCountPrefixMissingIsZero",
+    "TestHiddenDeleteMissingReturnsFalse",
+    "TestHiddenDeleteUpdatesLen",
+    "TestHiddenEmptyStringIsAWord",
+    "TestHiddenInsertDuplicateReturnsFalse",
+    "TestHiddenLenIgnoresDuplicates",
+    "TestHiddenPrefixIsNotAWord",
+    "TestHiddenUnicodeWords",
+    "TestHiddenWithPrefixNoMatchIsEmpty",
+    "TestHiddenWithPrefixSorted",
+    "TestInsertThenContains",
+    "TestMissingWordNotContained"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "trie",
+    "operator": "flip_comparison",
+    "site_id": 9,
+    "line": 81,
+    "original": "==",
+    "replacement": "!="
+  }
+}

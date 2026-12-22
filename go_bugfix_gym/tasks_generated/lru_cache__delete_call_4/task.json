@@ -11,6 +11,7 @@
   "pass_to_pass": [
     "TestEvictsWhenFull",
     "TestHiddenGetRefreshesRecency",
+    "TestHiddenLargerCapacity",
     "TestPutThenGet"
   ],
   "timeout_seconds": 60,

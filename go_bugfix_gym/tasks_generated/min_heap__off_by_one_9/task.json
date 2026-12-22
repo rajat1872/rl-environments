@@ -1,0 +1,35 @@
+{
+  "task_id": "min_heap__off_by_one_9",
+  "instruction": "A bug report against heap.go: these behaviours are broken: interleaved push pop; peek does not remove. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "heap_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestHiddenInterleavedPushPop",
+    "TestHiddenPeekDoesNotRemove"
+  ],
+  "pass_to_pass": [
+    "TestHiddenDrainIsAscending",
+    "TestHiddenDuplicatesAllComeOut",
+    "TestHiddenFromSliceDoesNotMutateInput",
+    "TestHiddenFromSliceHeapifies",
+    "TestHiddenLenAfterPops",
+    "TestHiddenNegativeValues",
+    "TestHiddenPeekEmptyReturnsFalse",
+    "TestHiddenPopEmptyReturnsFalse",
+    "TestHiddenRightChildSmaller",
+    "TestHiddenSingleElement",
+    "TestLenCountsPushes",
+    "TestPopReturnsSmallest"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "min_heap",
+    "operator": "off_by_one",
+    "site_id": 9,
+    "line": 21,
+    "original": "1",
+    "replacement": "2"
+  }
+}

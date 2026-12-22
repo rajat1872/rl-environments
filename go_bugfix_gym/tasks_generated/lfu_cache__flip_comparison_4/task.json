@@ -1,0 +1,36 @@
+{
+  "task_id": "lfu_cache__flip_comparison_4",
+  "instruction": "A bug report against cache.go: these behaviours are broken: capacity zero stores nothing. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "cache_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestHiddenCapacityZeroStoresNothing"
+  ],
+  "pass_to_pass": [
+    "TestHiddenCapacityOneReplaces",
+    "TestHiddenEvictsLeastFrequent",
+    "TestHiddenFrequencyCountsGetsAndUpdates",
+    "TestHiddenKeepsMoreFrequent",
+    "TestHiddenLenNeverExceedsCapacity",
+    "TestHiddenMissDoesNotCountAsUse",
+    "TestHiddenMissReturnsZeroFalse",
+    "TestHiddenNewEntryFrequencyIsOne",
+    "TestHiddenTieEvictsLeastRecent",
+    "TestHiddenTieUsesRecencyOfGets",
+    "TestHiddenUpdateChangesValue",
+    "TestHiddenUpdateDoesNotGrow",
+    "TestLenCountsKeys",
+    "TestPutThenGet"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "lfu_cache",
+    "operator": "flip_comparison",
+    "site_id": 4,
+    "line": 34,
+    "original": "<=",
+    "replacement": "<"
+  }
+}

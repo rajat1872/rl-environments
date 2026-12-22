@@ -1,0 +1,35 @@
+{
+  "task_id": "circuit_breaker__delete_call_5",
+  "instruction": "A bug report against breaker.go: these behaviours are broken: trial failure reopens immediately. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "breaker_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestHiddenTrialFailureReopensImmediately"
+  ],
+  "pass_to_pass": [
+    "TestClosedAllowsCalls",
+    "TestHiddenHalfOpenAllowsOnlyOneTrial",
+    "TestHiddenHalfOpenExactlyAtCooldown",
+    "TestHiddenOpensExactlyAtThreshold",
+    "TestHiddenReopenStartsNewCooldown",
+    "TestHiddenStartsClosed",
+    "TestHiddenStateStrings",
+    "TestHiddenStaysClosedBelowThreshold",
+    "TestHiddenStillOpenJustBeforeCooldown",
+    "TestHiddenSuccessResetsFailureCount",
+    "TestHiddenThresholdOneOpensOnFirstFailure",
+    "TestHiddenTrialSuccessCloses",
+    "TestOpensAfterRepeatedFailures"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "circuit_breaker",
+    "operator": "delete_call",
+    "site_id": 5,
+    "line": 63,
+    "original": "call statement",
+    "replacement": "(deleted)"
+  }
+}

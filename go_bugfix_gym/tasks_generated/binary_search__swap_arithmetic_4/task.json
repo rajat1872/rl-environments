@@ -1,0 +1,38 @@
+{
+  "task_id": "binary_search__swap_arithmetic_4",
+  "instruction": "A bug report against search.go: these behaviours are broken: contains absent between; contains first and last; contains past end; lower bound after all; lower bound missing value. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "search_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestHiddenContainsAbsentBetween",
+    "TestHiddenContainsFirstAndLast",
+    "TestHiddenContainsPastEnd",
+    "TestHiddenLowerBoundAfterAll",
+    "TestHiddenLowerBoundMissingValue"
+  ],
+  "pass_to_pass": [
+    "TestContainsPresent",
+    "TestHiddenCountInRangeInclusive",
+    "TestHiddenCountInRangeReversedIsZero",
+    "TestHiddenInsertDoesNotMutateInput",
+    "TestHiddenInsertKeepsOrder",
+    "TestHiddenLowerBoundBeforeAll",
+    "TestHiddenLowerBoundEmpty",
+    "TestHiddenLowerBoundFirstDuplicate",
+    "TestHiddenUpperBoundBeforeAll",
+    "TestHiddenUpperBoundLastElement",
+    "TestHiddenUpperBoundPastDuplicates",
+    "TestLowerBoundMiddle"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "binary_search",
+    "operator": "swap_arithmetic",
+    "site_id": 4,
+    "line": 8,
+    "original": "-",
+    "replacement": "+"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "task_id": "rpn_calc__flip_comparison_25",
+  "instruction": "A bug report against rpn.go: these behaviours are broken: division by zero; division order; division truncates. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "rpn_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestHiddenDivisionByZero",
+    "TestHiddenDivisionOrder",
+    "TestHiddenDivisionTruncates"
+  ],
+  "pass_to_pass": [
+    "TestAddition",
+    "TestHiddenBadToken",
+    "TestHiddenEmptyExpression",
+    "TestHiddenExtraWhitespace",
+    "TestHiddenLeftoverValues",
+    "TestHiddenLongerExpression",
+    "TestHiddenNegativeOperands",
+    "TestHiddenNestedExpression",
+    "TestHiddenSingleNumber",
+    "TestHiddenSubtractionOrder",
+    "TestHiddenTooFewOperands",
+    "TestMultiplication"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "rpn_calc",
+    "operator": "flip_comparison",
+    "site_id": 25,
+    "line": 54,
+    "original": "==",
+    "replacement": "!="
+  }
+}

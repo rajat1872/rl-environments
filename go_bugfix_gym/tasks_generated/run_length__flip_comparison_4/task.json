@@ -1,0 +1,36 @@
+{
+  "task_id": "run_length__flip_comparison_4",
+  "instruction": "A bug report against rle.go: these behaviours are broken: decode runs; encode runs; encode alternating; encode last run kept; encode long run has two digits; encode runes; encode single rune; round trip. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "rle_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestDecodeRuns",
+    "TestEncodeRuns",
+    "TestHiddenEncodeAlternating",
+    "TestHiddenEncodeLastRunKept",
+    "TestHiddenEncodeLongRunHasTwoDigits",
+    "TestHiddenEncodeRunes",
+    "TestHiddenEncodeSingleRune",
+    "TestHiddenRoundTrip"
+  ],
+  "pass_to_pass": [
+    "TestHiddenDecodeCountResetsBetweenRuns",
+    "TestHiddenDecodeEmpty",
+    "TestHiddenDecodeMissingCountErrors",
+    "TestHiddenDecodeMultiDigitCount",
+    "TestHiddenDecodeTrailingCountErrors",
+    "TestHiddenDecodeZeroCountErrors",
+    "TestHiddenEncodeEmpty"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "run_length",
+    "operator": "flip_comparison",
+    "site_id": 4,
+    "line": 16,
+    "original": "<",
+    "replacement": "<="
+  }
+}

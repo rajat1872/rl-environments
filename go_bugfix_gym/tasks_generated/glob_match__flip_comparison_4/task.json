@@ -1,0 +1,38 @@
+{
+  "task_id": "glob_match__flip_comparison_4",
+  "instruction": "A bug report against glob.go: these behaviours are broken: case sensitive; escaped star is literal; multiple stars no match; pattern longer than name; question does not match nothing; question needs exactly one; star backtracks; star in middle; literal match; star suffix. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "glob_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestHiddenCaseSensitive",
+    "TestHiddenEscapedStarIsLiteral",
+    "TestHiddenMultipleStarsNoMatch",
+    "TestHiddenPatternLongerThanName",
+    "TestHiddenQuestionDoesNotMatchNothing",
+    "TestHiddenQuestionNeedsExactlyOne",
+    "TestHiddenStarBacktracks",
+    "TestHiddenStarInMiddle",
+    "TestLiteralMatch",
+    "TestStarSuffix"
+  ],
+  "pass_to_pass": [
+    "TestHiddenEmptyPatternMatchesOnlyEmpty",
+    "TestHiddenEscapedStarIsNotWildcard",
+    "TestHiddenMultipleStars",
+    "TestHiddenNameLongerThanPattern",
+    "TestHiddenQuestionDoesNotMatchTwo",
+    "TestHiddenStarAloneMatchesEmptyName",
+    "TestHiddenStarMatchesEmpty"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "glob_match",
+    "operator": "flip_comparison",
+    "site_id": 4,
+    "line": 10,
+    "original": "<",
+    "replacement": "<="
+  }
+}

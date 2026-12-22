@@ -1,0 +1,38 @@
+{
+  "task_id": "query_builder__off_by_one_1",
+  "instruction": "A bug report against query.go: these behaviours are broken: empty map encodes empty. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "query_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestHiddenEmptyMapEncodesEmpty"
+  ],
+  "pass_to_pass": [
+    "TestDecodeSinglePair",
+    "TestEncodeSinglePair",
+    "TestHiddenDecodeBadHexErrors",
+    "TestHiddenDecodeEmptyQuery",
+    "TestHiddenDecodeEscapeAtEnd",
+    "TestHiddenDecodeKeyWithoutValue",
+    "TestHiddenDecodePlusIsLiteral",
+    "TestHiddenDecodeRoundTrip",
+    "TestHiddenDecodeTruncatedEscapeErrors",
+    "TestHiddenKeysSorted",
+    "TestHiddenLowByteHasTwoDigits",
+    "TestHiddenRepeatedKeyKeepsOrder",
+    "TestHiddenReservedEscaped",
+    "TestHiddenSpaceIsPercent20",
+    "TestHiddenUTF8BytesEscapedUppercase",
+    "TestHiddenUnreservedUntouched"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "query_builder",
+    "operator": "off_by_one",
+    "site_id": 1,
+    "line": 13,
+    "original": "0",
+    "replacement": "1"
+  }
+}

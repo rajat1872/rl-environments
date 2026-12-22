@@ -1,0 +1,37 @@
+{
+  "task_id": "trie__negate_condition_4",
+  "instruction": "A bug report against trie.go: these behaviours are broken: count prefix counts words; count prefix missing is zero; delete updates prefix count. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "trie_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestHiddenCountPrefixCountsWords",
+    "TestHiddenCountPrefixMissingIsZero",
+    "TestHiddenDeleteUpdatesPrefixCount"
+  ],
+  "pass_to_pass": [
+    "TestHiddenDeleteLongerKeepsShorter",
+    "TestHiddenDeleteMissingReturnsFalse",
+    "TestHiddenDeleteShorterKeepsLonger",
+    "TestHiddenDeleteUpdatesLen",
+    "TestHiddenEmptyStringIsAWord",
+    "TestHiddenInsertDuplicateReturnsFalse",
+    "TestHiddenLenIgnoresDuplicates",
+    "TestHiddenPrefixIsNotAWord",
+    "TestHiddenUnicodeWords",
+    "TestHiddenWithPrefixNoMatchIsEmpty",
+    "TestHiddenWithPrefixSorted",
+    "TestInsertThenContains",
+    "TestMissingWordNotContained"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "trie",
+    "operator": "negate_condition",
+    "site_id": 4,
+    "line": 65,
+    "original": "if cond",
+    "replacement": "if !(cond)"
+  }
+}

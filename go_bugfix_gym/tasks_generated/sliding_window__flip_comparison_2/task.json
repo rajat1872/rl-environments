@@ -1,0 +1,34 @@
+{
+  "task_id": "sliding_window__flip_comparison_2",
+  "instruction": "A bug report against limiter.go: these behaviours are broken: allows up to limit; just before boundary rejected; window slides not resets; zero limit rejects all. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "limiter_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestAllowsUpToLimit",
+    "TestHiddenJustBeforeBoundaryRejected",
+    "TestHiddenWindowSlidesNotResets",
+    "TestHiddenZeroLimitRejectsAll"
+  ],
+  "pass_to_pass": [
+    "TestAllowsAgainAfterLongGap",
+    "TestHiddenExactWindowBoundaryFreesSlot",
+    "TestHiddenOldRequestsExpireOneByOne",
+    "TestHiddenRejectedRequestsDoNotCount",
+    "TestHiddenRemainingAfterRequests",
+    "TestHiddenRemainingAtStart",
+    "TestHiddenRemainingRecoversAsWindowSlides",
+    "TestHiddenRetryAfterUntilOldestExpires",
+    "TestHiddenRetryAfterZeroWhenAllowed"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "sliding_window",
+    "operator": "flip_comparison",
+    "site_id": 2,
+    "line": 21,
+    "original": "<",
+    "replacement": "<="
+  }
+}

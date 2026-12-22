@@ -1,0 +1,36 @@
+{
+  "task_id": "event_bus__swap_arithmetic_2",
+  "instruction": "A bug report against bus.go: these behaviours are broken: unsubscribe during publish does not skip; unsubscribe keeps others; unsubscribe stops delivery. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "bus_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestHiddenUnsubscribeDuringPublishDoesNotSkip",
+    "TestHiddenUnsubscribeKeepsOthers",
+    "TestHiddenUnsubscribeStopsDelivery"
+  ],
+  "pass_to_pass": [
+    "TestCountSubscribers",
+    "TestHiddenDeliveryInSubscriptionOrder",
+    "TestHiddenIDsAreUnique",
+    "TestHiddenOtherTopicNotCalled",
+    "TestHiddenPublishReturnsHandlerCount",
+    "TestHiddenPublishToWildcardNotDoubled",
+    "TestHiddenPublishWithoutSubscribers",
+    "TestHiddenUnsubscribeUnknownIDReturnsFalse",
+    "TestHiddenUnsubscribeWrongTopicReturnsFalse",
+    "TestHiddenWildcardRunsAfterTopicHandlers",
+    "TestHiddenWildcardSeesEveryTopic",
+    "TestSubscriberReceivesPayload"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "event_bus",
+    "operator": "swap_arithmetic",
+    "site_id": 2,
+    "line": 37,
+    "original": "+",
+    "replacement": "-"
+  }
+}

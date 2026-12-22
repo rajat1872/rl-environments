@@ -48,7 +48,7 @@ class LocalFolderRuntime:
 def lru_task():
     import verifiers.v1 as vf
     tasks = {task.data.task_id: task for task in go_bugfix.GoBugfixTaskset(vf.TasksetConfig(id="go-bugfix"))}
-    assert len(tasks) == 15
+    assert len(tasks) == 176  # 3 hand-written + 173 generated
     return tasks["lru_cache"]
 
 

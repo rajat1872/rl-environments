@@ -1,0 +1,37 @@
+{
+  "task_id": "json_pointer__negate_condition_5",
+  "instruction": "A bug report against pointer.go: these behaviours are broken: first array element; index equal to length errors; leading zero index errors; negative index errors; nested array then key. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "pointer_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestHiddenFirstArrayElement",
+    "TestHiddenIndexEqualToLengthErrors",
+    "TestHiddenLeadingZeroIndexErrors",
+    "TestHiddenNegativeIndexErrors",
+    "TestHiddenNestedArrayThenKey"
+  ],
+  "pass_to_pass": [
+    "TestHiddenEmptyKey",
+    "TestHiddenEmptyPointerIsWholeDocument",
+    "TestHiddenEscapeEncodesBoth",
+    "TestHiddenEscapeRoundTrip",
+    "TestHiddenPointerWithoutSlashErrors",
+    "TestHiddenStepIntoScalarErrors",
+    "TestHiddenTildeOneIsSlash",
+    "TestHiddenTildeZeroIsTilde",
+    "TestHiddenUnescapeOrder",
+    "TestMissingKeyErrors",
+    "TestTopLevelKey"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "json_pointer",
+    "operator": "negate_condition",
+    "site_id": 5,
+    "line": 31,
+    "original": "if cond",
+    "replacement": "if !(cond)"
+  }
+}

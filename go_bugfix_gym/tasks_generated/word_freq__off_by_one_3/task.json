@@ -1,0 +1,36 @@
+{
+  "task_id": "word_freq__off_by_one_3",
+  "instruction": "A bug report against wordfreq.go: these behaviours are broken: unicode letters; most frequent first. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "wordfreq_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestHiddenUnicodeLetters",
+    "TestMostFrequentFirst"
+  ],
+  "pass_to_pass": [
+    "TestHiddenApostropheStaysInWord",
+    "TestHiddenCaseInsensitive",
+    "TestHiddenCountBeatsAlphabet",
+    "TestHiddenDigitsSeparate",
+    "TestHiddenEmptyText",
+    "TestHiddenKEqualToDistinctWords",
+    "TestHiddenKLargerThanDistinctWords",
+    "TestHiddenKZeroIsEmpty",
+    "TestHiddenNegativeKIsEmpty",
+    "TestHiddenPunctuationSeparates",
+    "TestHiddenTiesAlphabetical",
+    "TestHiddenTruncatesAfterSorting",
+    "TestReturnsAtMostK"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "word_freq",
+    "operator": "off_by_one",
+    "site_id": 3,
+    "line": 19,
+    "original": "0",
+    "replacement": "1"
+  }
+}

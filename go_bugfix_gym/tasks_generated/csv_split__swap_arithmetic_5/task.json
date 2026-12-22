@@ -1,0 +1,37 @@
+{
+  "task_id": "csv_split__swap_arithmetic_5",
+  "instruction": "A bug report against csvline.go: these behaviours are broken: escaped quote at field end. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "csvline_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestHiddenEscapedQuoteAtFieldEnd"
+  ],
+  "pass_to_pass": [
+    "TestHiddenDoubledQuoteIsLiteral",
+    "TestHiddenEmptyLineIsOneEmptyField",
+    "TestHiddenEmptyQuotedField",
+    "TestHiddenJoinDoublesQuotes",
+    "TestHiddenJoinEmptyFields",
+    "TestHiddenJoinQuotesComma",
+    "TestHiddenLeadingCommaAddsEmptyField",
+    "TestHiddenQuoteInsideUnquotedFieldErrors",
+    "TestHiddenQuotedFieldKeepsComma",
+    "TestHiddenRoundTrip",
+    "TestHiddenSpacesPreserved",
+    "TestHiddenTrailingCommaAddsEmptyField",
+    "TestHiddenUnterminatedQuoteErrors",
+    "TestJoinPlainFields",
+    "TestSplitPlainFields"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "csv_split",
+    "operator": "swap_arithmetic",
+    "site_id": 5,
+    "line": 23,
+    "original": "+",
+    "replacement": "-"
+  }
+}

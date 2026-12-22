@@ -1,0 +1,36 @@
+{
+  "task_id": "lfu_cache__delete_call_0",
+  "instruction": "A bug report against cache.go: these behaviours are broken: evicts least frequent; frequency counts gets and updates; keeps more frequent; tie uses recency of gets. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "cache_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestHiddenEvictsLeastFrequent",
+    "TestHiddenFrequencyCountsGetsAndUpdates",
+    "TestHiddenKeepsMoreFrequent",
+    "TestHiddenTieUsesRecencyOfGets"
+  ],
+  "pass_to_pass": [
+    "TestHiddenCapacityOneReplaces",
+    "TestHiddenCapacityZeroStoresNothing",
+    "TestHiddenLenNeverExceedsCapacity",
+    "TestHiddenMissDoesNotCountAsUse",
+    "TestHiddenMissReturnsZeroFalse",
+    "TestHiddenNewEntryFrequencyIsOne",
+    "TestHiddenTieEvictsLeastRecent",
+    "TestHiddenUpdateChangesValue",
+    "TestHiddenUpdateDoesNotGrow",
+    "TestLenCountsKeys",
+    "TestPutThenGet"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "lfu_cache",
+    "operator": "delete_call",
+    "site_id": 0,
+    "line": 28,
+    "original": "call statement",
+    "replacement": "(deleted)"
+  }
+}

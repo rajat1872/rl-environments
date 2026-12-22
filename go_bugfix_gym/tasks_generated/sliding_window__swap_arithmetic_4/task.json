@@ -1,0 +1,34 @@
+{
+  "task_id": "sliding_window__swap_arithmetic_4",
+  "instruction": "A bug report against limiter.go: these behaviours are broken: old requests expire one by one; remaining after requests; remaining recovers as window slides. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "limiter_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestHiddenOldRequestsExpireOneByOne",
+    "TestHiddenRemainingAfterRequests",
+    "TestHiddenRemainingRecoversAsWindowSlides"
+  ],
+  "pass_to_pass": [
+    "TestAllowsAgainAfterLongGap",
+    "TestAllowsUpToLimit",
+    "TestHiddenExactWindowBoundaryFreesSlot",
+    "TestHiddenJustBeforeBoundaryRejected",
+    "TestHiddenRejectedRequestsDoNotCount",
+    "TestHiddenRemainingAtStart",
+    "TestHiddenRetryAfterUntilOldestExpires",
+    "TestHiddenRetryAfterZeroWhenAllowed",
+    "TestHiddenWindowSlidesNotResets",
+    "TestHiddenZeroLimitRejectsAll"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "sliding_window",
+    "operator": "swap_arithmetic",
+    "site_id": 4,
+    "line": 31,
+    "original": "-",
+    "replacement": "+"
+  }
+}

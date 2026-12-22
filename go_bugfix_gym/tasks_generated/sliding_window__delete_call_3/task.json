@@ -1,0 +1,34 @@
+{
+  "task_id": "sliding_window__delete_call_3",
+  "instruction": "A bug report against limiter.go: these behaviours are broken: old requests expire one by one; remaining recovers as window slides. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "limiter_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestHiddenOldRequestsExpireOneByOne",
+    "TestHiddenRemainingRecoversAsWindowSlides"
+  ],
+  "pass_to_pass": [
+    "TestAllowsAgainAfterLongGap",
+    "TestAllowsUpToLimit",
+    "TestHiddenExactWindowBoundaryFreesSlot",
+    "TestHiddenJustBeforeBoundaryRejected",
+    "TestHiddenRejectedRequestsDoNotCount",
+    "TestHiddenRemainingAfterRequests",
+    "TestHiddenRemainingAtStart",
+    "TestHiddenRetryAfterUntilOldestExpires",
+    "TestHiddenRetryAfterZeroWhenAllowed",
+    "TestHiddenWindowSlidesNotResets",
+    "TestHiddenZeroLimitRejectsAll"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "sliding_window",
+    "operator": "delete_call",
+    "site_id": 3,
+    "line": 30,
+    "original": "call statement",
+    "replacement": "(deleted)"
+  }
+}

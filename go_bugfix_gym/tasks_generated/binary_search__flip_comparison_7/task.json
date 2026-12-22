@@ -1,0 +1,38 @@
+{
+  "task_id": "binary_search__flip_comparison_7",
+  "instruction": "A bug report against search.go: these behaviours are broken: contains present; contains first and last; count in range inclusive; lower bound first duplicate; lower bound middle. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "search_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestContainsPresent",
+    "TestHiddenContainsFirstAndLast",
+    "TestHiddenCountInRangeInclusive",
+    "TestHiddenLowerBoundFirstDuplicate",
+    "TestLowerBoundMiddle"
+  ],
+  "pass_to_pass": [
+    "TestHiddenContainsAbsentBetween",
+    "TestHiddenContainsPastEnd",
+    "TestHiddenCountInRangeReversedIsZero",
+    "TestHiddenInsertDoesNotMutateInput",
+    "TestHiddenInsertKeepsOrder",
+    "TestHiddenLowerBoundAfterAll",
+    "TestHiddenLowerBoundBeforeAll",
+    "TestHiddenLowerBoundEmpty",
+    "TestHiddenLowerBoundMissingValue",
+    "TestHiddenUpperBoundBeforeAll",
+    "TestHiddenUpperBoundLastElement",
+    "TestHiddenUpperBoundPastDuplicates"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "binary_search",
+    "operator": "flip_comparison",
+    "site_id": 7,
+    "line": 9,
+    "original": "<",
+    "replacement": "<="
+  }
+}

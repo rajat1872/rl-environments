@@ -1,0 +1,36 @@
+{
+  "task_id": "ledger__flip_comparison_9",
+  "instruction": "A bug report against ledger.go: these behaviours are broken: withdraw exact balance allowed. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "ledger_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestHiddenWithdrawExactBalanceAllowed"
+  ],
+  "pass_to_pass": [
+    "TestDepositRaisesBalance",
+    "TestHiddenBalanceUnknownErrors",
+    "TestHiddenDepositZeroRejected",
+    "TestHiddenHistoryInOrderWithSigns",
+    "TestHiddenNegativeWithdrawRejected",
+    "TestHiddenOpenTwiceKeepsBalance",
+    "TestHiddenOverdraftRejectedAndUnchanged",
+    "TestHiddenTransferInsufficientChangesNothing",
+    "TestHiddenTransferKeepsTotal",
+    "TestHiddenTransferMovesMoney",
+    "TestHiddenTransferToSelfRejected",
+    "TestHiddenTransferToUnknownChangesNothing",
+    "TestHiddenUnknownAccountDeposit",
+    "TestWithdrawLowersBalance"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "ledger",
+    "operator": "flip_comparison",
+    "site_id": 9,
+    "line": 49,
+    "original": "<",
+    "replacement": "<="
+  }
+}

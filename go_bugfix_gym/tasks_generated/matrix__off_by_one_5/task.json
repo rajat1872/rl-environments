@@ -1,0 +1,38 @@
+{
+  "task_id": "matrix__off_by_one_5",
+  "instruction": "A bug report against matrix.go: these behaviours are broken: power odd exponent. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "matrix_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestHiddenPowerOddExponent"
+  ],
+  "pass_to_pass": [
+    "TestAddSquare",
+    "TestHiddenAddRowCountMismatch",
+    "TestHiddenAddShapeMismatch",
+    "TestHiddenIdentityDiagonal",
+    "TestHiddenMultiplyByIdentity",
+    "TestHiddenMultiplyEmptyErrors",
+    "TestHiddenMultiplyNegatives",
+    "TestHiddenMultiplyRectangular",
+    "TestHiddenMultiplyRowByColumn",
+    "TestHiddenMultiplyShapeMismatch",
+    "TestHiddenPowerFibonacci",
+    "TestHiddenPowerRejectsBadInput",
+    "TestHiddenPowerZeroIsIdentity",
+    "TestHiddenTransposeEmpty",
+    "TestHiddenTransposeRectangular",
+    "TestMultiplySquare"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "matrix",
+    "operator": "off_by_one",
+    "site_id": 5,
+    "line": 21,
+    "original": "0",
+    "replacement": "1"
+  }
+}

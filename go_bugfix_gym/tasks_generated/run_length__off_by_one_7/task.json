@@ -1,0 +1,36 @@
+{
+  "task_id": "run_length__off_by_one_7",
+  "instruction": "A bug report against rle.go: these behaviours are broken: decode runs; decode count resets between runs; decode multi digit count; decode zero count errors; round trip. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "rle_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestDecodeRuns",
+    "TestHiddenDecodeCountResetsBetweenRuns",
+    "TestHiddenDecodeMultiDigitCount",
+    "TestHiddenDecodeZeroCountErrors",
+    "TestHiddenRoundTrip"
+  ],
+  "pass_to_pass": [
+    "TestEncodeRuns",
+    "TestHiddenDecodeEmpty",
+    "TestHiddenDecodeMissingCountErrors",
+    "TestHiddenDecodeTrailingCountErrors",
+    "TestHiddenEncodeAlternating",
+    "TestHiddenEncodeEmpty",
+    "TestHiddenEncodeLastRunKept",
+    "TestHiddenEncodeLongRunHasTwoDigits",
+    "TestHiddenEncodeRunes",
+    "TestHiddenEncodeSingleRune"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "run_length",
+    "operator": "off_by_one",
+    "site_id": 7,
+    "line": 29,
+    "original": "0",
+    "replacement": "1"
+  }
+}

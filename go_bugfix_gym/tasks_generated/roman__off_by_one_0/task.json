@@ -1,0 +1,38 @@
+{
+  "task_id": "roman__off_by_one_0",
+  "instruction": "A bug report against roman.go: these behaviours are broken: largest number; parse subtractive pairs; round trip all. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "roman_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestHiddenLargestNumber",
+    "TestHiddenParseSubtractivePairs",
+    "TestHiddenRoundTripAll"
+  ],
+  "pass_to_pass": [
+    "TestFromRomanSix",
+    "TestHiddenFortyIsXL",
+    "TestHiddenFourHundredIsCD",
+    "TestHiddenFourIsIV",
+    "TestHiddenFourThousandOutOfRange",
+    "TestHiddenNineHundredIsCM",
+    "TestHiddenNineIsIX",
+    "TestHiddenNinetyIsXC",
+    "TestHiddenRejectsEmpty",
+    "TestHiddenRejectsFourInARow",
+    "TestHiddenRejectsLowercase",
+    "TestHiddenRejectsNonCanonicalSubtraction",
+    "TestHiddenZeroOutOfRange",
+    "TestToRomanThree"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "roman",
+    "operator": "off_by_one",
+    "site_id": 0,
+    "line": 19,
+    "original": "1000",
+    "replacement": "1001"
+  }
+}

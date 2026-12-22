@@ -1,0 +1,36 @@
+{
+  "task_id": "ttl_cache__delete_call_8",
+  "instruction": "A bug report against cache.go: these behaviours are broken: delete removes live entry. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "cache_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestHiddenDeleteRemovesLiveEntry"
+  ],
+  "pass_to_pass": [
+    "TestExpiresLongAfterTTL",
+    "TestHiddenDeleteExpiredReturnsFalse",
+    "TestHiddenExpiresExactlyAtTTL",
+    "TestHiddenLenSkipsExpired",
+    "TestHiddenLiveJustBeforeExpiry",
+    "TestHiddenMissingKey",
+    "TestHiddenOverwriteReplacesValue",
+    "TestHiddenPurgeRemovesOnlyExpired",
+    "TestHiddenPurgeReturnsCount",
+    "TestHiddenSetRefreshesExpiry",
+    "TestHiddenTTLExpiredIsZero",
+    "TestHiddenTTLMissingIsZero",
+    "TestHiddenTTLRemaining",
+    "TestSetThenGet"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "ttl_cache",
+    "operator": "delete_call",
+    "site_id": 8,
+    "line": 54,
+    "original": "call statement",
+    "replacement": "(deleted)"
+  }
+}

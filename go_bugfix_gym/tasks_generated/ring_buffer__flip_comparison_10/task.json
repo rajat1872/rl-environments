@@ -1,0 +1,35 @@
+{
+  "task_id": "ring_buffer__flip_comparison_10",
+  "instruction": "A bug report against ring.go: these behaviours are broken: capacity one keeps newest; overwrites oldest when full; pop after wrap keeps order; pop empty returns false; len counts items; push then pop is f i f o. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "ring_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestHiddenCapacityOneKeepsNewest",
+    "TestHiddenOverwritesOldestWhenFull",
+    "TestHiddenPopAfterWrapKeepsOrder",
+    "TestHiddenPopEmptyReturnsFalse",
+    "TestLenCountsItems",
+    "TestPushThenPopIsFIFO"
+  ],
+  "pass_to_pass": [
+    "TestHiddenCapReportsCapacity",
+    "TestHiddenIsFullAtCapacity",
+    "TestHiddenItemsOldestFirstAfterWrap",
+    "TestHiddenLenStaysAtCapacityWhenOverwriting",
+    "TestHiddenPeekDoesNotRemove",
+    "TestHiddenPeekEmptyReturnsFalse",
+    "TestHiddenPeekReturnsOldest",
+    "TestHiddenZeroCapacityClampedToOne"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "ring_buffer",
+    "operator": "flip_comparison",
+    "site_id": 10,
+    "line": 33,
+    "original": "==",
+    "replacement": "!="
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "task_id": "matrix__negate_condition_1",
+  "instruction": "A bug report against matrix.go: these behaviours are broken: multiply by identity; multiply empty errors; multiply negatives; multiply rectangular; multiply row by column; multiply shape mismatch; power fibonacci; power odd exponent; multiply square. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "matrix_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestHiddenMultiplyByIdentity",
+    "TestHiddenMultiplyEmptyErrors",
+    "TestHiddenMultiplyNegatives",
+    "TestHiddenMultiplyRectangular",
+    "TestHiddenMultiplyRowByColumn",
+    "TestHiddenMultiplyShapeMismatch",
+    "TestHiddenPowerFibonacci",
+    "TestHiddenPowerOddExponent",
+    "TestMultiplySquare"
+  ],
+  "pass_to_pass": [
+    "TestAddSquare",
+    "TestHiddenAddRowCountMismatch",
+    "TestHiddenAddShapeMismatch",
+    "TestHiddenIdentityDiagonal",
+    "TestHiddenPowerRejectsBadInput",
+    "TestHiddenPowerZeroIsIdentity",
+    "TestHiddenTransposeEmpty",
+    "TestHiddenTransposeRectangular"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "matrix",
+    "operator": "negate_condition",
+    "site_id": 1,
+    "line": 21,
+    "original": "if cond",
+    "replacement": "if !(cond)"
+  }
+}

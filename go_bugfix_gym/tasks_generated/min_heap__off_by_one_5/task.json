@@ -1,0 +1,35 @@
+{
+  "task_id": "min_heap__off_by_one_5",
+  "instruction": "A bug report against heap.go: these behaviours are broken: from slice heapifies. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "heap_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestHiddenFromSliceHeapifies"
+  ],
+  "pass_to_pass": [
+    "TestHiddenDrainIsAscending",
+    "TestHiddenDuplicatesAllComeOut",
+    "TestHiddenFromSliceDoesNotMutateInput",
+    "TestHiddenInterleavedPushPop",
+    "TestHiddenLenAfterPops",
+    "TestHiddenNegativeValues",
+    "TestHiddenPeekDoesNotRemove",
+    "TestHiddenPeekEmptyReturnsFalse",
+    "TestHiddenPopEmptyReturnsFalse",
+    "TestHiddenRightChildSmaller",
+    "TestHiddenSingleElement",
+    "TestLenCountsPushes",
+    "TestPopReturnsSmallest"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "min_heap",
+    "operator": "off_by_one",
+    "site_id": 5,
+    "line": 12,
+    "original": "0",
+    "replacement": "1"
+  }
+}

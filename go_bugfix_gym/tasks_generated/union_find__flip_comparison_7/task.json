@@ -1,0 +1,35 @@
+{
+  "task_id": "union_find__flip_comparison_7",
+  "instruction": "A bug report against sets.go: these behaviours are broken: connected is transitive; initially disconnected; separate groups stay separate; union connects. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "sets_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestHiddenConnectedIsTransitive",
+    "TestHiddenInitiallyDisconnected",
+    "TestHiddenSeparateGroupsStaySeparate",
+    "TestUnionConnects"
+  ],
+  "pass_to_pass": [
+    "TestHiddenComponentsDecrementOnUnion",
+    "TestHiddenComponentsUnchangedOnRepeat",
+    "TestHiddenFindIsSelfInitially",
+    "TestHiddenLongChainFindsOneRoot",
+    "TestHiddenSizeOfMergedGroups",
+    "TestHiddenSizeOfSingleton",
+    "TestHiddenSmallerJoinsLarger",
+    "TestHiddenUnionNewPairReturnsTrue",
+    "TestHiddenUnionSameSetReturnsFalse",
+    "TestNewStartsWithEachAlone"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "union_find",
+    "operator": "flip_comparison",
+    "site_id": 7,
+    "line": 51,
+    "original": "==",
+    "replacement": "!="
+  }
+}

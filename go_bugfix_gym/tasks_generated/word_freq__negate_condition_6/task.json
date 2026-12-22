@@ -1,0 +1,36 @@
+{
+  "task_id": "word_freq__negate_condition_6",
+  "instruction": "A bug report against wordfreq.go: these behaviours are broken: count beats alphabet; ties alphabetical; truncates after sorting. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "wordfreq_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestHiddenCountBeatsAlphabet",
+    "TestHiddenTiesAlphabetical",
+    "TestHiddenTruncatesAfterSorting"
+  ],
+  "pass_to_pass": [
+    "TestHiddenApostropheStaysInWord",
+    "TestHiddenCaseInsensitive",
+    "TestHiddenDigitsSeparate",
+    "TestHiddenEmptyText",
+    "TestHiddenKEqualToDistinctWords",
+    "TestHiddenKLargerThanDistinctWords",
+    "TestHiddenKZeroIsEmpty",
+    "TestHiddenNegativeKIsEmpty",
+    "TestHiddenPunctuationSeparates",
+    "TestHiddenUnicodeLetters",
+    "TestMostFrequentFirst",
+    "TestReturnsAtMostK"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "word_freq",
+    "operator": "negate_condition",
+    "site_id": 6,
+    "line": 32,
+    "original": "if cond",
+    "replacement": "if !(cond)"
+  }
+}

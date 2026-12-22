@@ -1,0 +1,36 @@
+{
+  "task_id": "lfu_cache__negate_condition_1",
+  "instruction": "A bug report against cache.go: these behaviours are broken: capacity one replaces; frequency counts gets and updates; keeps more frequent; miss does not count as use; miss returns zero false; tie evicts least recent; update changes value; put then get. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "cache_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestHiddenCapacityOneReplaces",
+    "TestHiddenFrequencyCountsGetsAndUpdates",
+    "TestHiddenKeepsMoreFrequent",
+    "TestHiddenMissDoesNotCountAsUse",
+    "TestHiddenMissReturnsZeroFalse",
+    "TestHiddenTieEvictsLeastRecent",
+    "TestHiddenUpdateChangesValue",
+    "TestPutThenGet"
+  ],
+  "pass_to_pass": [
+    "TestHiddenCapacityZeroStoresNothing",
+    "TestHiddenEvictsLeastFrequent",
+    "TestHiddenLenNeverExceedsCapacity",
+    "TestHiddenNewEntryFrequencyIsOne",
+    "TestHiddenTieUsesRecencyOfGets",
+    "TestHiddenUpdateDoesNotGrow",
+    "TestLenCountsKeys"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "lfu_cache",
+    "operator": "negate_condition",
+    "site_id": 1,
+    "line": 25,
+    "original": "if cond",
+    "replacement": "if !(cond)"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "task_id": "varint__off_by_one_0",
+  "instruction": "A bug report against varint.go: these behaviours are broken: eleven bytes overflow. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "varint_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestHiddenElevenBytesOverflow"
+  ],
+  "pass_to_pass": [
+    "TestDecodeOneByte",
+    "TestHiddenDecodeIgnoresTrailingBytes",
+    "TestHiddenDecodeMultiByte",
+    "TestHiddenEmptyInputErrors",
+    "TestHiddenLargestOneByteValue",
+    "TestHiddenMaxUint64IsTenBytes",
+    "TestHiddenNegativeOneIsOneByte",
+    "TestHiddenSignedRoundTrip",
+    "TestHiddenSmallestTwoByteValue",
+    "TestHiddenThreeHundred",
+    "TestHiddenTruncatedInputErrors",
+    "TestHiddenZeroEncodesAsOneZeroByte",
+    "TestHiddenZigZagExtremes",
+    "TestHiddenZigZagSmallValues",
+    "TestSmallValueIsOneByte"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "varint",
+    "operator": "off_by_one",
+    "site_id": 0,
+    "line": 14,
+    "original": "10",
+    "replacement": "11"
+  }
+}

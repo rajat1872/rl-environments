@@ -12,6 +12,7 @@
   ],
   "pass_to_pass": [
     "TestHiddenInputNotMutated",
+    "TestHiddenNestedSlots",
     "TestMergeEmpty"
   ],
   "timeout_seconds": 60,

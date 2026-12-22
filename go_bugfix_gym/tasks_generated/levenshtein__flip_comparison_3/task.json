@@ -1,0 +1,37 @@
+{
+  "task_id": "levenshtein__flip_comparison_3",
+  "instruction": "A bug report against distance.go: these behaviours are broken: similarity uses longer length; single deletion; single insertion; single substitution; symmetric; word to empty; identical is zero; kitten sitting. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "distance_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestHiddenSimilarityUsesLongerLength",
+    "TestHiddenSingleDeletion",
+    "TestHiddenSingleInsertion",
+    "TestHiddenSingleSubstitution",
+    "TestHiddenSymmetric",
+    "TestHiddenWordToEmpty",
+    "TestIdenticalIsZero",
+    "TestKittenSitting"
+  ],
+  "pass_to_pass": [
+    "TestHiddenClosestEmptyList",
+    "TestHiddenClosestPicksNearest",
+    "TestHiddenClosestTieKeepsFirst",
+    "TestHiddenCompletelyDifferent",
+    "TestHiddenCountsRunesNotBytes",
+    "TestHiddenEmptyToWord",
+    "TestHiddenSimilarityHalf",
+    "TestHiddenSimilarityOfEmptyStringsIsOne"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "levenshtein",
+    "operator": "flip_comparison",
+    "site_id": 3,
+    "line": 13,
+    "original": "<=",
+    "replacement": "<"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "task_id": "levenshtein__off_by_one_6",
+  "instruction": "A bug report against distance.go: these behaviours are broken: symmetric; word to empty. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "distance_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestHiddenSymmetric",
+    "TestHiddenWordToEmpty"
+  ],
+  "pass_to_pass": [
+    "TestHiddenClosestEmptyList",
+    "TestHiddenClosestPicksNearest",
+    "TestHiddenClosestTieKeepsFirst",
+    "TestHiddenCompletelyDifferent",
+    "TestHiddenCountsRunesNotBytes",
+    "TestHiddenEmptyToWord",
+    "TestHiddenSimilarityHalf",
+    "TestHiddenSimilarityOfEmptyStringsIsOne",
+    "TestHiddenSimilarityUsesLongerLength",
+    "TestHiddenSingleDeletion",
+    "TestHiddenSingleInsertion",
+    "TestHiddenSingleSubstitution",
+    "TestIdenticalIsZero",
+    "TestKittenSitting"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "levenshtein",
+    "operator": "off_by_one",
+    "site_id": 6,
+    "line": 15,
+    "original": "0",
+    "replacement": "1"
+  }
+}

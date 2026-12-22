@@ -1,0 +1,35 @@
+{
+  "task_id": "circuit_breaker__negate_condition_0",
+  "instruction": "A bug report against breaker.go: these behaviours are broken: half open exactly at cooldown; reopen starts new cooldown; still open just before cooldown; opens after repeated failures. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "breaker_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestHiddenHalfOpenExactlyAtCooldown",
+    "TestHiddenReopenStartsNewCooldown",
+    "TestHiddenStillOpenJustBeforeCooldown",
+    "TestOpensAfterRepeatedFailures"
+  ],
+  "pass_to_pass": [
+    "TestClosedAllowsCalls",
+    "TestHiddenHalfOpenAllowsOnlyOneTrial",
+    "TestHiddenOpensExactlyAtThreshold",
+    "TestHiddenStartsClosed",
+    "TestHiddenStateStrings",
+    "TestHiddenStaysClosedBelowThreshold",
+    "TestHiddenSuccessResetsFailureCount",
+    "TestHiddenThresholdOneOpensOnFirstFailure",
+    "TestHiddenTrialFailureReopensImmediately",
+    "TestHiddenTrialSuccessCloses"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "circuit_breaker",
+    "operator": "negate_condition",
+    "site_id": 0,
+    "line": 43,
+    "original": "if cond",
+    "replacement": "if !(cond)"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "task_id": "ledger__flip_comparison_7",
+  "instruction": "A bug report against ledger.go: these behaviours are broken: history in order with signs; negative withdraw rejected; overdraft rejected and unchanged; transfer insufficient changes nothing; transfer keeps total; transfer moves money; withdraw exact balance allowed; withdraw lowers balance. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "ledger_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestHiddenHistoryInOrderWithSigns",
+    "TestHiddenNegativeWithdrawRejected",
+    "TestHiddenOverdraftRejectedAndUnchanged",
+    "TestHiddenTransferInsufficientChangesNothing",
+    "TestHiddenTransferKeepsTotal",
+    "TestHiddenTransferMovesMoney",
+    "TestHiddenWithdrawExactBalanceAllowed",
+    "TestWithdrawLowersBalance"
+  ],
+  "pass_to_pass": [
+    "TestDepositRaisesBalance",
+    "TestHiddenBalanceUnknownErrors",
+    "TestHiddenDepositZeroRejected",
+    "TestHiddenOpenTwiceKeepsBalance",
+    "TestHiddenTransferToSelfRejected",
+    "TestHiddenTransferToUnknownChangesNothing",
+    "TestHiddenUnknownAccountDeposit"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "ledger",
+    "operator": "flip_comparison",
+    "site_id": 7,
+    "line": 46,
+    "original": "!=",
+    "replacement": "=="
+  }
+}

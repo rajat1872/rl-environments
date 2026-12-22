@@ -1,0 +1,35 @@
+{
+  "task_id": "circuit_breaker__off_by_one_2",
+  "instruction": "A bug report against breaker.go: these behaviours are broken: success resets failure count. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "breaker_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestHiddenSuccessResetsFailureCount"
+  ],
+  "pass_to_pass": [
+    "TestClosedAllowsCalls",
+    "TestHiddenHalfOpenAllowsOnlyOneTrial",
+    "TestHiddenHalfOpenExactlyAtCooldown",
+    "TestHiddenOpensExactlyAtThreshold",
+    "TestHiddenReopenStartsNewCooldown",
+    "TestHiddenStartsClosed",
+    "TestHiddenStateStrings",
+    "TestHiddenStaysClosedBelowThreshold",
+    "TestHiddenStillOpenJustBeforeCooldown",
+    "TestHiddenThresholdOneOpensOnFirstFailure",
+    "TestHiddenTrialFailureReopensImmediately",
+    "TestHiddenTrialSuccessCloses",
+    "TestOpensAfterRepeatedFailures"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "circuit_breaker",
+    "operator": "off_by_one",
+    "site_id": 2,
+    "line": 56,
+    "original": "0",
+    "replacement": "1"
+  }
+}

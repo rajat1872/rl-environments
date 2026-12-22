@@ -1,0 +1,37 @@
+{
+  "task_id": "json_pointer__negate_condition_4",
+  "instruction": "A bug report against pointer.go: these behaviours are broken: empty key; first array element; nested array then key; tilde one is slash; tilde zero is tilde; unescape order; missing key errors; top level key. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "pointer_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestHiddenEmptyKey",
+    "TestHiddenFirstArrayElement",
+    "TestHiddenNestedArrayThenKey",
+    "TestHiddenTildeOneIsSlash",
+    "TestHiddenTildeZeroIsTilde",
+    "TestHiddenUnescapeOrder",
+    "TestMissingKeyErrors",
+    "TestTopLevelKey"
+  ],
+  "pass_to_pass": [
+    "TestHiddenEmptyPointerIsWholeDocument",
+    "TestHiddenEscapeEncodesBoth",
+    "TestHiddenEscapeRoundTrip",
+    "TestHiddenIndexEqualToLengthErrors",
+    "TestHiddenLeadingZeroIndexErrors",
+    "TestHiddenNegativeIndexErrors",
+    "TestHiddenPointerWithoutSlashErrors",
+    "TestHiddenStepIntoScalarErrors"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "json_pointer",
+    "operator": "negate_condition",
+    "site_id": 4,
+    "line": 25,
+    "original": "if cond",
+    "replacement": "if !(cond)"
+  }
+}

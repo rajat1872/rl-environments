@@ -1,0 +1,36 @@
+{
+  "task_id": "event_bus__flip_comparison_1",
+  "instruction": "A bug report against bus.go: these behaviours are broken: unsubscribe keeps others; unsubscribe stops delivery; unsubscribe unknown i d returns false. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "bus_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestHiddenUnsubscribeKeepsOthers",
+    "TestHiddenUnsubscribeStopsDelivery",
+    "TestHiddenUnsubscribeUnknownIDReturnsFalse"
+  ],
+  "pass_to_pass": [
+    "TestCountSubscribers",
+    "TestHiddenDeliveryInSubscriptionOrder",
+    "TestHiddenIDsAreUnique",
+    "TestHiddenOtherTopicNotCalled",
+    "TestHiddenPublishReturnsHandlerCount",
+    "TestHiddenPublishToWildcardNotDoubled",
+    "TestHiddenPublishWithoutSubscribers",
+    "TestHiddenUnsubscribeDuringPublishDoesNotSkip",
+    "TestHiddenUnsubscribeWrongTopicReturnsFalse",
+    "TestHiddenWildcardRunsAfterTopicHandlers",
+    "TestHiddenWildcardSeesEveryTopic",
+    "TestSubscriberReceivesPayload"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "event_bus",
+    "operator": "flip_comparison",
+    "site_id": 1,
+    "line": 35,
+    "original": "==",
+    "replacement": "!="
+  }
+}

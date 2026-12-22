@@ -1,0 +1,35 @@
+{
+  "task_id": "ring_buffer__swap_arithmetic_7",
+  "instruction": "A bug report against ring.go: these behaviours are broken: items oldest first after wrap; overwrites oldest when full. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "ring_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestHiddenItemsOldestFirstAfterWrap",
+    "TestHiddenOverwritesOldestWhenFull"
+  ],
+  "pass_to_pass": [
+    "TestHiddenCapReportsCapacity",
+    "TestHiddenCapacityOneKeepsNewest",
+    "TestHiddenIsFullAtCapacity",
+    "TestHiddenLenStaysAtCapacityWhenOverwriting",
+    "TestHiddenPeekDoesNotRemove",
+    "TestHiddenPeekEmptyReturnsFalse",
+    "TestHiddenPeekReturnsOldest",
+    "TestHiddenPopAfterWrapKeepsOrder",
+    "TestHiddenPopEmptyReturnsFalse",
+    "TestHiddenZeroCapacityClampedToOne",
+    "TestLenCountsItems",
+    "TestPushThenPopIsFIFO"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "ring_buffer",
+    "operator": "swap_arithmetic",
+    "site_id": 7,
+    "line": 25,
+    "original": "+",
+    "replacement": "-"
+  }
+}

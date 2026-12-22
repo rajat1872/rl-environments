@@ -10,6 +10,7 @@
   ],
   "pass_to_pass": [
     "TestHiddenGetRefreshesRecency",
+    "TestHiddenLargerCapacity",
     "TestHiddenMixedAccessPattern",
     "TestPutThenGet"
   ],

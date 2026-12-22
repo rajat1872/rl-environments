@@ -1,0 +1,36 @@
+{
+  "task_id": "event_bus__negate_condition_4",
+  "instruction": "A bug report against bus.go: these behaviours are broken: publish returns handler count; publish to wildcard not doubled; wildcard runs after topic handlers; wildcard sees every topic. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "bus_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestHiddenPublishReturnsHandlerCount",
+    "TestHiddenPublishToWildcardNotDoubled",
+    "TestHiddenWildcardRunsAfterTopicHandlers",
+    "TestHiddenWildcardSeesEveryTopic"
+  ],
+  "pass_to_pass": [
+    "TestCountSubscribers",
+    "TestHiddenDeliveryInSubscriptionOrder",
+    "TestHiddenIDsAreUnique",
+    "TestHiddenOtherTopicNotCalled",
+    "TestHiddenPublishWithoutSubscribers",
+    "TestHiddenUnsubscribeDuringPublishDoesNotSkip",
+    "TestHiddenUnsubscribeKeepsOthers",
+    "TestHiddenUnsubscribeStopsDelivery",
+    "TestHiddenUnsubscribeUnknownIDReturnsFalse",
+    "TestHiddenUnsubscribeWrongTopicReturnsFalse",
+    "TestSubscriberReceivesPayload"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "event_bus",
+    "operator": "negate_condition",
+    "site_id": 4,
+    "line": 48,
+    "original": "if cond",
+    "replacement": "if !(cond)"
+  }
+}

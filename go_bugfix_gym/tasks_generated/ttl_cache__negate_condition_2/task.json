@@ -1,0 +1,36 @@
+{
+  "task_id": "ttl_cache__negate_condition_2",
+  "instruction": "A bug report against cache.go: these behaviours are broken: t t l remaining. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "cache_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestHiddenTTLRemaining"
+  ],
+  "pass_to_pass": [
+    "TestExpiresLongAfterTTL",
+    "TestHiddenDeleteExpiredReturnsFalse",
+    "TestHiddenDeleteRemovesLiveEntry",
+    "TestHiddenExpiresExactlyAtTTL",
+    "TestHiddenLenSkipsExpired",
+    "TestHiddenLiveJustBeforeExpiry",
+    "TestHiddenMissingKey",
+    "TestHiddenOverwriteReplacesValue",
+    "TestHiddenPurgeRemovesOnlyExpired",
+    "TestHiddenPurgeReturnsCount",
+    "TestHiddenSetRefreshesExpiry",
+    "TestHiddenTTLExpiredIsZero",
+    "TestHiddenTTLMissingIsZero",
+    "TestSetThenGet"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "ttl_cache",
+    "operator": "negate_condition",
+    "site_id": 2,
+    "line": 41,
+    "original": "if cond",
+    "replacement": "if !(cond)"
+  }
+}

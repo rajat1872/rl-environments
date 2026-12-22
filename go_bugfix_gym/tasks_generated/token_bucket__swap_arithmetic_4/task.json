@@ -1,11 +1,12 @@
 {
   "task_id": "token_bucket__swap_arithmetic_4",
-  "instruction": "A bug report against limiter.go: these behaviours are broken: sub second refill. Find and fix the bug. Do not change the public API.",
+  "instruction": "A bug report against limiter.go: these behaviours are broken: eighth second gaps; sub second refill. Find and fix the bug. Do not change the public API.",
   "protected_paths": [
     "limiter_test.go",
     "go.mod"
   ],
   "fail_to_pass": [
+    "TestHiddenEighthSecondGaps",
     "TestHiddenSubSecondRefill"
   ],
   "pass_to_pass": [

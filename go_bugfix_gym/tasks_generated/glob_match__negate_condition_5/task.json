@@ -1,0 +1,38 @@
+{
+  "task_id": "glob_match__negate_condition_5",
+  "instruction": "A bug report against glob.go: these behaviours are broken: empty pattern matches only empty; escaped star is literal; multiple stars; question needs exactly one; star backtracks; star in middle; star matches empty; literal match; star suffix. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "glob_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestHiddenEmptyPatternMatchesOnlyEmpty",
+    "TestHiddenEscapedStarIsLiteral",
+    "TestHiddenMultipleStars",
+    "TestHiddenQuestionNeedsExactlyOne",
+    "TestHiddenStarBacktracks",
+    "TestHiddenStarInMiddle",
+    "TestHiddenStarMatchesEmpty",
+    "TestLiteralMatch",
+    "TestStarSuffix"
+  ],
+  "pass_to_pass": [
+    "TestHiddenCaseSensitive",
+    "TestHiddenEscapedStarIsNotWildcard",
+    "TestHiddenMultipleStarsNoMatch",
+    "TestHiddenNameLongerThanPattern",
+    "TestHiddenPatternLongerThanName",
+    "TestHiddenQuestionDoesNotMatchNothing",
+    "TestHiddenQuestionDoesNotMatchTwo",
+    "TestHiddenStarAloneMatchesEmptyName"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "glob_match",
+    "operator": "negate_condition",
+    "site_id": 5,
+    "line": 11,
+    "original": "if cond",
+    "replacement": "if !(cond)"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "task_id": "ttl_cache__negate_condition_4",
+  "instruction": "A bug report against cache.go: these behaviours are broken: t t l expired is zero; t t l remaining. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "cache_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestHiddenTTLExpiredIsZero",
+    "TestHiddenTTLRemaining"
+  ],
+  "pass_to_pass": [
+    "TestExpiresLongAfterTTL",
+    "TestHiddenDeleteExpiredReturnsFalse",
+    "TestHiddenDeleteRemovesLiveEntry",
+    "TestHiddenExpiresExactlyAtTTL",
+    "TestHiddenLenSkipsExpired",
+    "TestHiddenLiveJustBeforeExpiry",
+    "TestHiddenMissingKey",
+    "TestHiddenOverwriteReplacesValue",
+    "TestHiddenPurgeRemovesOnlyExpired",
+    "TestHiddenPurgeReturnsCount",
+    "TestHiddenSetRefreshesExpiry",
+    "TestHiddenTTLMissingIsZero",
+    "TestSetThenGet"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "ttl_cache",
+    "operator": "negate_condition",
+    "site_id": 4,
+    "line": 45,
+    "original": "if cond",
+    "replacement": "if !(cond)"
+  }
+}

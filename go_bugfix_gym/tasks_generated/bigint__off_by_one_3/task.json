@@ -1,0 +1,37 @@
+{
+  "task_id": "bigint__off_by_one_3",
+  "instruction": "A bug report against bignum.go: these behaviours are broken: add small; add beyond uint64; add carry chain; add different lengths; add trims leading zeros. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "bignum_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestAddSmall",
+    "TestHiddenAddBeyondUint64",
+    "TestHiddenAddCarryChain",
+    "TestHiddenAddDifferentLengths",
+    "TestHiddenAddTrimsLeadingZeros"
+  ],
+  "pass_to_pass": [
+    "TestHiddenAddRejectsNonDigit",
+    "TestHiddenAddZeros",
+    "TestHiddenCompareByLength",
+    "TestHiddenCompareIgnoresLeadingZeros",
+    "TestHiddenCompareSameLength",
+    "TestHiddenMultiplyByOne",
+    "TestHiddenMultiplyByZero",
+    "TestHiddenMultiplyCarries",
+    "TestHiddenMultiplyLarge",
+    "TestHiddenRejectsEmpty",
+    "TestMultiplySmall"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "bigint",
+    "operator": "off_by_one",
+    "site_id": 3,
+    "line": 19,
+    "original": "1",
+    "replacement": "2"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "task_id": "matrix__off_by_one_3",
+  "instruction": "A bug report against matrix.go: these behaviours are broken: multiply empty errors; multiply negatives; multiply row by column; power odd exponent. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "matrix_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestHiddenMultiplyEmptyErrors",
+    "TestHiddenMultiplyNegatives",
+    "TestHiddenMultiplyRowByColumn",
+    "TestHiddenPowerOddExponent"
+  ],
+  "pass_to_pass": [
+    "TestAddSquare",
+    "TestHiddenAddRowCountMismatch",
+    "TestHiddenAddShapeMismatch",
+    "TestHiddenIdentityDiagonal",
+    "TestHiddenMultiplyByIdentity",
+    "TestHiddenMultiplyRectangular",
+    "TestHiddenMultiplyShapeMismatch",
+    "TestHiddenPowerFibonacci",
+    "TestHiddenPowerRejectsBadInput",
+    "TestHiddenPowerZeroIsIdentity",
+    "TestHiddenTransposeEmpty",
+    "TestHiddenTransposeRectangular",
+    "TestMultiplySquare"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "matrix",
+    "operator": "off_by_one",
+    "site_id": 3,
+    "line": 21,
+    "original": "0",
+    "replacement": "1"
+  }
+}

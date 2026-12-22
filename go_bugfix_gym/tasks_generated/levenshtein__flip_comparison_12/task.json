@@ -1,0 +1,37 @@
+{
+  "task_id": "levenshtein__flip_comparison_12",
+  "instruction": "A bug report against distance.go: these behaviours are broken: completely different; counts runes not bytes; single deletion; single insertion; single substitution; symmetric; identical is zero; kitten sitting. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "distance_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestHiddenCompletelyDifferent",
+    "TestHiddenCountsRunesNotBytes",
+    "TestHiddenSingleDeletion",
+    "TestHiddenSingleInsertion",
+    "TestHiddenSingleSubstitution",
+    "TestHiddenSymmetric",
+    "TestIdenticalIsZero",
+    "TestKittenSitting"
+  ],
+  "pass_to_pass": [
+    "TestHiddenClosestEmptyList",
+    "TestHiddenClosestPicksNearest",
+    "TestHiddenClosestTieKeepsFirst",
+    "TestHiddenEmptyToWord",
+    "TestHiddenSimilarityHalf",
+    "TestHiddenSimilarityOfEmptyStringsIsOne",
+    "TestHiddenSimilarityUsesLongerLength",
+    "TestHiddenWordToEmpty"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "levenshtein",
+    "operator": "flip_comparison",
+    "site_id": 12,
+    "line": 18,
+    "original": "!=",
+    "replacement": "=="
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "task_id": "min_heap__swap_arithmetic_8",
+  "instruction": "A bug report against heap.go: these behaviours are broken: drain is ascending; duplicates all come out; interleaved push pop; negative values; peek does not remove; len counts pushes; pop returns smallest. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "heap_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestHiddenDrainIsAscending",
+    "TestHiddenDuplicatesAllComeOut",
+    "TestHiddenInterleavedPushPop",
+    "TestHiddenNegativeValues",
+    "TestHiddenPeekDoesNotRemove",
+    "TestLenCountsPushes",
+    "TestPopReturnsSmallest"
+  ],
+  "pass_to_pass": [
+    "TestHiddenFromSliceDoesNotMutateInput",
+    "TestHiddenFromSliceHeapifies",
+    "TestHiddenLenAfterPops",
+    "TestHiddenPeekEmptyReturnsFalse",
+    "TestHiddenPopEmptyReturnsFalse",
+    "TestHiddenRightChildSmaller",
+    "TestHiddenSingleElement"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "min_heap",
+    "operator": "swap_arithmetic",
+    "site_id": 8,
+    "line": 21,
+    "original": "-",
+    "replacement": "+"
+  }
+}

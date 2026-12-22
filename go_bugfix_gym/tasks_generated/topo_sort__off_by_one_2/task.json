@@ -1,0 +1,36 @@
+{
+  "task_id": "topo_sort__off_by_one_2",
+  "instruction": "A bug report against toposort.go: these behaviours are broken: chain order; diamond; duplicate edges counted twice; newly ready nodes join the tie break; tie break is alphabetical. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "toposort_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestHiddenChainOrder",
+    "TestHiddenDiamond",
+    "TestHiddenDuplicateEdgesCountedTwice",
+    "TestHiddenNewlyReadyNodesJoinTheTieBreak",
+    "TestHiddenTieBreakIsAlphabetical"
+  ],
+  "pass_to_pass": [
+    "TestDependencyComesFirst",
+    "TestHiddenCycleBehindValidNodes",
+    "TestHiddenCycleReturnsNoOrder",
+    "TestHiddenDuplicateNodesListedOnce",
+    "TestHiddenEmptyGraph",
+    "TestHiddenIsolatedNodesIncluded",
+    "TestHiddenSelfLoopIsCycle",
+    "TestHiddenSingleNode",
+    "TestHiddenTwoNodeCycle",
+    "TestNoEdgesIsAlphabetical"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "topo_sort",
+    "operator": "off_by_one",
+    "site_id": 2,
+    "line": 22,
+    "original": "0",
+    "replacement": "1"
+  }
+}

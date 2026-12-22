@@ -1,0 +1,36 @@
+{
+  "task_id": "bitset__flip_comparison_7",
+  "instruction": "A bug report against bitset.go: these behaviours are broken: add grows past initial size; bits ascending; count across words; intersect keeps common only; union different lengths. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "bitset_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestHiddenAddGrowsPastInitialSize",
+    "TestHiddenBitsAscending",
+    "TestHiddenCountAcrossWords",
+    "TestHiddenIntersectKeepsCommonOnly",
+    "TestHiddenUnionDifferentLengths"
+  ],
+  "pass_to_pass": [
+    "TestAddThenHas",
+    "TestCountSmallSet",
+    "TestHiddenAddTwiceCountsOnce",
+    "TestHiddenEmptyHasNothing",
+    "TestHiddenHasBeyondSizeIsFalse",
+    "TestHiddenNegativeBitIgnored",
+    "TestHiddenRemoveClearsOnlyThatBit",
+    "TestHiddenRemoveOutOfRangeIsNoop",
+    "TestHiddenUnionLeavesInputsAlone",
+    "TestHiddenWordBoundaryBits"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "bitset",
+    "operator": "flip_comparison",
+    "site_id": 7,
+    "line": 21,
+    "original": ">=",
+    "replacement": ">"
+  }
+}

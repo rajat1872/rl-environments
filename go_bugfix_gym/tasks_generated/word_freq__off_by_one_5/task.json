@@ -1,0 +1,36 @@
+{
+  "task_id": "word_freq__off_by_one_5",
+  "instruction": "A bug report against wordfreq.go: these behaviours are broken: apostrophe stays in word; case insensitive; count beats alphabet; digits separate; empty text; k larger than distinct words; punctuation separates; ties alphabetical. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "wordfreq_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestHiddenApostropheStaysInWord",
+    "TestHiddenCaseInsensitive",
+    "TestHiddenCountBeatsAlphabet",
+    "TestHiddenDigitsSeparate",
+    "TestHiddenEmptyText",
+    "TestHiddenKLargerThanDistinctWords",
+    "TestHiddenPunctuationSeparates",
+    "TestHiddenTiesAlphabetical"
+  ],
+  "pass_to_pass": [
+    "TestHiddenKEqualToDistinctWords",
+    "TestHiddenKZeroIsEmpty",
+    "TestHiddenNegativeKIsEmpty",
+    "TestHiddenTruncatesAfterSorting",
+    "TestHiddenUnicodeLetters",
+    "TestMostFrequentFirst",
+    "TestReturnsAtMostK"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "word_freq",
+    "operator": "off_by_one",
+    "site_id": 5,
+    "line": 27,
+    "original": "0",
+    "replacement": "1"
+  }
+}

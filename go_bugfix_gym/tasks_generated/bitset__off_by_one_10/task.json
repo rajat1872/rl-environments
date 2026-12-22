@@ -1,0 +1,36 @@
+{
+  "task_id": "bitset__off_by_one_10",
+  "instruction": "A bug report against bitset.go: these behaviours are broken: bits ascending; union different lengths. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "bitset_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestHiddenBitsAscending",
+    "TestHiddenUnionDifferentLengths"
+  ],
+  "pass_to_pass": [
+    "TestAddThenHas",
+    "TestCountSmallSet",
+    "TestHiddenAddGrowsPastInitialSize",
+    "TestHiddenAddTwiceCountsOnce",
+    "TestHiddenCountAcrossWords",
+    "TestHiddenEmptyHasNothing",
+    "TestHiddenHasBeyondSizeIsFalse",
+    "TestHiddenIntersectKeepsCommonOnly",
+    "TestHiddenNegativeBitIgnored",
+    "TestHiddenRemoveClearsOnlyThatBit",
+    "TestHiddenRemoveOutOfRangeIsNoop",
+    "TestHiddenUnionLeavesInputsAlone",
+    "TestHiddenWordBoundaryBits"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "bitset",
+    "operator": "off_by_one",
+    "site_id": 10,
+    "line": 22,
+    "original": "0",
+    "replacement": "1"
+  }
+}

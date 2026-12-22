@@ -1,0 +1,36 @@
+{
+  "task_id": "rpn_calc__off_by_one_26",
+  "instruction": "A bug report against rpn.go: these behaviours are broken: division by zero. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "rpn_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestHiddenDivisionByZero"
+  ],
+  "pass_to_pass": [
+    "TestAddition",
+    "TestHiddenBadToken",
+    "TestHiddenDivisionOrder",
+    "TestHiddenDivisionTruncates",
+    "TestHiddenEmptyExpression",
+    "TestHiddenExtraWhitespace",
+    "TestHiddenLeftoverValues",
+    "TestHiddenLongerExpression",
+    "TestHiddenNegativeOperands",
+    "TestHiddenNestedExpression",
+    "TestHiddenSingleNumber",
+    "TestHiddenSubtractionOrder",
+    "TestHiddenTooFewOperands",
+    "TestMultiplication"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "rpn_calc",
+    "operator": "off_by_one",
+    "site_id": 26,
+    "line": 54,
+    "original": "0",
+    "replacement": "1"
+  }
+}

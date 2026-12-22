@@ -1,0 +1,34 @@
+{
+  "task_id": "sliding_window__flip_comparison_7",
+  "instruction": "A bug report against limiter.go: these behaviours are broken: retry after until oldest expires. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "limiter_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestHiddenRetryAfterUntilOldestExpires"
+  ],
+  "pass_to_pass": [
+    "TestAllowsAgainAfterLongGap",
+    "TestAllowsUpToLimit",
+    "TestHiddenExactWindowBoundaryFreesSlot",
+    "TestHiddenJustBeforeBoundaryRejected",
+    "TestHiddenOldRequestsExpireOneByOne",
+    "TestHiddenRejectedRequestsDoNotCount",
+    "TestHiddenRemainingAfterRequests",
+    "TestHiddenRemainingAtStart",
+    "TestHiddenRemainingRecoversAsWindowSlides",
+    "TestHiddenRetryAfterZeroWhenAllowed",
+    "TestHiddenWindowSlidesNotResets",
+    "TestHiddenZeroLimitRejectsAll"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "sliding_window",
+    "operator": "flip_comparison",
+    "site_id": 7,
+    "line": 37,
+    "original": "<",
+    "replacement": "<="
+  }
+}

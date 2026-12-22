@@ -1,0 +1,37 @@
+{
+  "task_id": "csv_split__flip_comparison_2",
+  "instruction": "A bug report against csvline.go: these behaviours are broken: doubled quote is literal; empty quoted field; escaped quote at field end; quoted field keeps comma; round trip; unterminated quote errors. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "csvline_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestHiddenDoubledQuoteIsLiteral",
+    "TestHiddenEmptyQuotedField",
+    "TestHiddenEscapedQuoteAtFieldEnd",
+    "TestHiddenQuotedFieldKeepsComma",
+    "TestHiddenRoundTrip",
+    "TestHiddenUnterminatedQuoteErrors"
+  ],
+  "pass_to_pass": [
+    "TestHiddenEmptyLineIsOneEmptyField",
+    "TestHiddenJoinDoublesQuotes",
+    "TestHiddenJoinEmptyFields",
+    "TestHiddenJoinQuotesComma",
+    "TestHiddenLeadingCommaAddsEmptyField",
+    "TestHiddenQuoteInsideUnquotedFieldErrors",
+    "TestHiddenSpacesPreserved",
+    "TestHiddenTrailingCommaAddsEmptyField",
+    "TestJoinPlainFields",
+    "TestSplitPlainFields"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "csv_split",
+    "operator": "flip_comparison",
+    "site_id": 2,
+    "line": 22,
+    "original": "==",
+    "replacement": "!="
+  }
+}

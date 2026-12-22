@@ -1,0 +1,36 @@
+{
+  "task_id": "ledger__delete_call_5",
+  "instruction": "A bug report against ledger.go: these behaviours are broken: history in order with signs; transfer keeps total; transfer moves money; withdraw exact balance allowed; withdraw lowers balance. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "ledger_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestHiddenHistoryInOrderWithSigns",
+    "TestHiddenTransferKeepsTotal",
+    "TestHiddenTransferMovesMoney",
+    "TestHiddenWithdrawExactBalanceAllowed",
+    "TestWithdrawLowersBalance"
+  ],
+  "pass_to_pass": [
+    "TestDepositRaisesBalance",
+    "TestHiddenBalanceUnknownErrors",
+    "TestHiddenDepositZeroRejected",
+    "TestHiddenNegativeWithdrawRejected",
+    "TestHiddenOpenTwiceKeepsBalance",
+    "TestHiddenOverdraftRejectedAndUnchanged",
+    "TestHiddenTransferInsufficientChangesNothing",
+    "TestHiddenTransferToSelfRejected",
+    "TestHiddenTransferToUnknownChangesNothing",
+    "TestHiddenUnknownAccountDeposit"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "ledger",
+    "operator": "delete_call",
+    "site_id": 5,
+    "line": 52,
+    "original": "call statement",
+    "replacement": "(deleted)"
+  }
+}

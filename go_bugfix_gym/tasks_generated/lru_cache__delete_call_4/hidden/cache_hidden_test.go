@@ -40,3 +40,20 @@ func TestHiddenMixedAccessPattern(t *testing.T) {
 		t.Fatalf("Get(k2) = %d, want 99", value)
 	}
 }
+
+// Capacity 5: larger than any cache the other tests build, so a fix that only
+// refreshes recency for small caches can't pass. (Added after the Day 5 audit.)
+func TestHiddenLargerCapacity(t *testing.T) {
+	cache := New(5)
+	for _, key := range []string{"a", "b", "c", "d", "e"} {
+		cache.Put(key, 0)
+	}
+	cache.Get("a")    // a is now the most recent; b is the oldest
+	cache.Put("f", 0) // evicts b, not a
+	if _, found := cache.Get("a"); !found {
+		t.Fatalf("a was read before f was added, so it should survive")
+	}
+	if _, found := cache.Get("b"); found {
+		t.Fatalf("b was the least recently used and should be evicted")
+	}
+}

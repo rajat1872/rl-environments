@@ -1,0 +1,38 @@
+{
+  "task_id": "semver__off_by_one_7",
+  "instruction": "A bug report against semver.go: these behaviours are broken: parse rejects leading zero. Find and fix the bug. Do not change the public API.",
+  "protected_paths": [
+    "semver_test.go",
+    "go.mod"
+  ],
+  "fail_to_pass": [
+    "TestHiddenParseRejectsLeadingZero"
+  ],
+  "pass_to_pass": [
+    "TestCompareMajor",
+    "TestHiddenCompareMinor",
+    "TestHiddenComparePatch",
+    "TestHiddenEqualVersionsCompareZero",
+    "TestHiddenLongerPrereleaseSortsLater",
+    "TestHiddenNumericBeforeAlphanumeric",
+    "TestHiddenNumericIdentifiersCompareAsNumbers",
+    "TestHiddenParseAcceptsZero",
+    "TestHiddenParsePrereleaseIdentifiers",
+    "TestHiddenParseRejectsEmptyIdentifier",
+    "TestHiddenParseRejectsEmptyNumber",
+    "TestHiddenParseRejectsTwoParts",
+    "TestHiddenParseStripsV",
+    "TestHiddenPrereleaseBeforeRelease",
+    "TestHiddenReleaseAfterPrerelease",
+    "TestParseCore"
+  ],
+  "timeout_seconds": 60,
+  "generated_from": {
+    "source": "semver",
+    "operator": "off_by_one",
+    "site_id": 7,
+    "line": 26,
+    "original": "1",
+    "replacement": "2"
+  }
+}
