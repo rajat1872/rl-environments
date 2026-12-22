@@ -3,6 +3,9 @@
 Upstream: [openenv/OpenEnv#1843](https://github.com/openenv/OpenEnv/issues/1843) (env request) and
 [#1844](https://github.com/openenv/OpenEnv/pull/1844) (the forecasting env that implements it).
 
+Fix PR: [openenv/OpenEnv#1911](https://github.com/openenv/OpenEnv/pull/1911) (stacked on #1844; branch
+`rajat1872:fix-forecasting-concurrent-submissions`, commit `b8d5664`).
+
 ## The bug
 
 The env's MCP server runs sync tools on worker threads, so several tool calls in one session can
