@@ -414,6 +414,47 @@ The gap between them is the policy's inconsistency.
 Note the 0.3 run got 1 success in 12 tries, not the 3.6 you'd expect. With n = 4,
 the estimate is noisy; real evals use larger n.
 
+### Larger n: 50 rollouts per task
+
+Same command, n = 50, so k can go up to 16. 300 real episodes, 33 minutes locally (~6.6 s each):
+
+```
+python -m go_bugfix_gym.metrics.pass_at_k --sample 50 --success-rate 0.3 0.8 --k 1 2 4 8 16 \
+    --tasks lru_cache merge_intervals token_bucket --out coin_flip_rollouts_n50.jsonl
+
+coin-flip policy, success rate 0.3, 50 samples per task: 3 tasks, 0 infra rollouts dropped
+    pass@1    pass@2    pass@4    pass@8   pass@16    pass^1    pass^2    pass^4    pass^8   pass^16
+     0.260     0.443     0.671     0.876     0.984     0.260     0.077     0.009     0.000     0.000
+
+coin-flip policy, success rate 0.8, 50 samples per task: 3 tasks, 0 infra rollouts dropped
+    pass@1    pass@2    pass@4    pass@8   pass@16    pass^1    pass^2    pass^4    pass^8   pass^16
+     0.733     0.931     0.996     1.000     1.000     0.733     0.536     0.284     0.077     0.005
+```
+
+Rollouts: [`metrics/coin_flip_rollouts_n50.jsonl`](metrics/coin_flip_rollouts_n50.jsonl).
+
+A coin-flip policy has a known right answer: pass@k = 1 - (1-p)^k and pass^k = p^k.
+So both runs can be checked against it:
+
+| p | | pass@1 | pass@2 | pass@4 | pass^2 | pass^4 |
+|---|---|---|---|---|---|---|
+| 0.3 | n = 4 | 0.083 | 0.167 | 0.333 | 0.000 | 0.000 |
+| 0.3 | n = 50 | 0.260 | 0.443 | 0.671 | 0.077 | 0.009 |
+| 0.3 | **true** | **0.300** | **0.510** | **0.760** | **0.090** | **0.008** |
+| 0.8 | n = 4 | 0.833 | 1.000 | 1.000 | 0.667 | 0.333 |
+| 0.8 | n = 50 | 0.733 | 0.931 | 0.996 | 0.536 | 0.284 |
+| 0.8 | **true** | **0.800** | **0.960** | **0.998** | **0.640** | **0.410** |
+
+- **n = 50 is much closer**, and what's left is the coin, not the grader. Seed 0 drew 39
+  successes in 150 at p = 0.3 and 110 in 150 at p = 0.8; replaying the seed gives exactly
+  those counts per task, so every rollout was graded as its coin said.
+- **Size of the error.** With 150 rollouts, pass@1's standard error is √(p(1-p)/150):
+  0.037 at p = 0.3, 0.033 at p = 0.8. 0.733 is about 2 standard errors low: an unlucky
+  seed. Error shrinks as 1/√n, so 4x the rollouts halves it.
+- **pass^k magnifies it.** p^k turns a small error in p into a big one: (0.733/0.8)^4 ≈ 0.71,
+  so pass^4 comes out near 0.29 instead of 0.41, and pass^16 is 0.005 instead of 0.028.
+  The bigger the k you report, the bigger the n it needs.
+
 ## As a verifiers environment (Day 6)
 
 The tasks also ship as a verifiers v1 environment: [`environments/go_bugfix`](../environments/go_bugfix/).
