@@ -420,3 +420,11 @@ The tasks also ship as a verifiers v1 environment: [`environments/go_bugfix`](..
 `grade()` was split into `prepare_graded_copy()` (steps 1-5), `run_go_tests()` (step 6)
 and `decide_outcome()` (step 7), so the environment reuses the audited grader and
 only swaps where `go test` runs.
+
+## Baselines (Day 7)
+
+[`baselines/`](baselines/) runs any OpenAI-compatible model (and the scripted policies) on
+every task, k samples each, through this harness and grader. It reports pass@1, pass@k and
+pass^k per policy, a per-task table, and difficulty buckets by solve rate. Those buckets
+pick which tasks are worth training on: `unsolved` and `always solved` give GRPO nothing.
+API failures are dropped like infra errors, never scored 0. Results: [`baselines/results/RESULTS.md`](baselines/results/RESULTS.md).
